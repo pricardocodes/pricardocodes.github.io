@@ -1,73 +1,122 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Paulo Ricardo</title>
-  <meta name="description" content="Paulo Ricardo: personal website.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◆</text></svg>">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <header class="wrap top">
-    <a class="mark" href="./">pricardocodes</a>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#work">Work</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="PRIWORLD — an unfinished archive of ideas, things made, and questions worth keeping." />
+    <meta name="theme-color" content="#161616" />
+    <title>PRIWORLD — an unfinished archive</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="grain" aria-hidden="true"></div>
 
-  <main class="wrap">
-    <section class="hero">
-      <h1>Paulo Ricardo</h1>
-      <!-- EDIT: one line about what you do -->
-      <p class="lede">I build software. This is where I keep my projects, notes and ways to reach me.</p>
-    </section>
+    <header class="site-header" data-header>
+      <a class="brand" href="#top" aria-label="PRIWORLD home">
+        <img class="brand-collage" src="./assets/priworld-collage.png" alt="PRIWORLD" />
+        <span class="brand-copy"><strong>field notes</strong><span>/ open archive</span></span>
+      </a>
+      <div class="header-status"><span class="pulse"></span> archive online <span class="slash">//</span> 28.11.26</div>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#archive">archive</a>
+        <a href="#projects">projects</a>
+        <a href="#now">now</a>
+        <a class="nav-contact" href="#contact">say hi <span>↗</span></a>
+      </nav>
+    </header>
 
-    <section id="about">
-      <h2>About</h2>
-      <!-- EDIT: a short paragraph or two about yourself -->
-      <p>Write a few sentences about yourself here: what you work on, what you're learning, what you care about.</p>
-    </section>
+    <main id="main">
+      <section class="hero section-shell" id="top" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-no">001</span> personal field notes / Curitiba, BR</p>
+          <h1 id="hero-title">An unfinished<br /><span class="hero-highlight">archive</span> of<br />how I think<span class="hero-dot">.</span></h1>
+          <p class="hero-intro">Ideas, experiments, tiny obsessions, and the occasional thing that made it out of my head and into the world.</p>
+          <div class="hero-actions">
+            <a class="button button-dark" href="#archive">Enter the archive <span>↓</span></a>
+            <a class="text-link" href="#about">Meet the person behind it <span>↗</span></a>
+          </div>
+        </div>
+        <div class="hero-aside">
+          <div class="index-card tilted-left">
+            <div class="card-topline"><span>INDEX / 00</span><span>OPEN</span></div>
+            <div class="orbital" aria-hidden="true"><span class="orbital-ring ring-one"></span><span class="orbital-ring ring-two"></span><span class="orbital-core">P</span><span class="orbital-label label-one">ideas</span><span class="orbital-label label-two">process</span><span class="orbital-label label-three">play</span></div>
+            <p class="card-note">A living collection of notes, projects and unfinished proof that curiosity is a valid way to move through the world.</p>
+            <div class="card-footer"><span>last updated</span><strong>today, probably</strong></div>
+          </div>
+          <div class="sticker sticker-yellow">KEEP<br />GOING<br /><span>→</span></div>
+        </div>
+      </section>
 
-    <section id="work">
-      <h2>Work</h2>
-      <!-- EDIT: copy an <article> block per project; delete the ones you don't need -->
-      <div class="cards">
-        <article class="card">
-          <h3>Project one</h3>
-          <p>One or two lines on what it is and why it's interesting.</p>
-          <a href="#">View →</a>
-        </article>
-        <article class="card">
-          <h3>Project two</h3>
-          <p>One or two lines on what it is and why it's interesting.</p>
-          <a href="#">View →</a>
-        </article>
-        <article class="card">
-          <h3>Project three</h3>
-          <p>One or two lines on what it is and why it's interesting.</p>
-          <a href="#">View →</a>
-        </article>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track"><span>IDEAS</span><i>✳</i><span>PROJECTS</span><i>✳</i><span>NOTES</span><i>✳</i><span>EXPERIMENTS</span><i>✳</i><span>IDEAS</span><i>✳</i><span>PROJECTS</span><i>✳</i><span>NOTES</span><i>✳</i><span>EXPERIMENTS</span><i>✳</i></div>
       </div>
-    </section>
 
-    <section id="contact">
-      <h2>Contact</h2>
-      <ul class="links">
-        <li><a href="https://github.com/pricardocodes">GitHub</a></li>
-        <!-- EDIT: add whatever you want public, e.g.
-        <li><a href="mailto:you@example.com">Email</a></li>
-        <li><a href="https://www.linkedin.com/in/your-handle">LinkedIn</a></li>
-        -->
-      </ul>
-    </section>
-  </main>
+      <section class="archive section-shell" id="archive" aria-labelledby="archive-title">
+        <div class="section-heading">
+          <div><p class="eyebrow"><span class="eyebrow-no">002</span> the things I keep returning to</p><h2 id="archive-title">The archive<span class="red">.</span></h2></div>
+          <p class="section-description">Not a content machine. More like a desk drawer: some finished pieces, some useful scraps, and a lot of evidence of thinking in public.</p>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Filter archive entries">
+          <span class="filter-label">sort by</span>
+          <button class="filter-button is-active" data-filter="all" aria-pressed="true">all <span>06</span></button>
+          <button class="filter-button" data-filter="essay" aria-pressed="false">essays <span>02</span></button>
+          <button class="filter-button" data-filter="note" aria-pressed="false">notes <span>02</span></button>
+          <button class="filter-button" data-filter="fragment" aria-pressed="false">fragments <span>01</span></button>
+          <button class="filter-button" data-filter="log" aria-pressed="false">logs <span>01</span></button>
+        </div>
 
-  <footer class="wrap">
-    <p>© <span id="year"></span> Paulo Ricardo</p>
-  </footer>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
-</body>
+        <div class="archive-grid" data-archive-grid>
+          <article class="feature-entry entry-card" data-type="essay" data-entry="attention-is-a-place">
+            <div class="entry-visual visual-yellow"><span class="visual-number">01</span><span class="visual-word">STAY<br />CURIOUS</span><span class="visual-doodle">↗</span></div>
+            <div class="entry-body"><div class="entry-meta"><span class="entry-type">featured / essay</span><span>nov 26, 2026</span></div><h3>Attention is a place you can visit</h3><p>What if focus isn't a muscle to train, but a room we learn how to enter?</p><button class="entry-link" data-open-entry="attention-is-a-place">read the piece <span>↗</span></button></div>
+          </article>
+
+          <article class="entry-card small-entry entry-red" data-type="note" data-entry="the-good-enough-draft"><div class="entry-body"><div class="entry-meta"><span class="entry-type">note / 04</span><span>nov 19</span></div><h3>The good-enough draft</h3><p>A small defence of shipping the thing before it becomes a monument.</p><button class="entry-link" data-open-entry="the-good-enough-draft">open note <span>↗</span></button></div><span class="entry-stamp">send<br />it</span></article>
+          <article class="entry-card small-entry entry-paper" data-type="fragment" data-entry="a-list-of-small-futures"><div class="entry-body"><div class="entry-meta"><span class="entry-type">fragment / 07</span><span>nov 11</span></div><h3>A list of small futures</h3><p>Things I hope still exist when I am old enough to complain about the internet.</p><button class="entry-link" data-open-entry="a-list-of-small-futures">read fragment <span>↗</span></button></div><span class="entry-pencil">✎</span></article>
+          <article class="entry-card small-entry entry-blue" data-type="essay" data-entry="making-space-for-bad-ideas"><div class="entry-body"><div class="entry-meta"><span class="entry-type">essay / 03</span><span>oct 29</span></div><h3>Making space for bad ideas</h3><p>The weird, unmarketable, almost-embarrassing ideas are often the ones with oxygen.</p><button class="entry-link" data-open-entry="making-space-for-bad-ideas">keep reading <span>↗</span></button></div><div class="entry-scribble">hmm<br />maybe</div></article>
+          <article class="entry-card small-entry entry-green" data-type="log" data-entry="building-in-public"><div class="entry-body"><div class="entry-meta"><span class="entry-type">build log / 02</span><span>oct 14</span></div><h3>Building in public, quietly</h3><p>Notes from making a thing before I knew what the thing was for.</p><button class="entry-link" data-open-entry="building-in-public">open log <span>↗</span></button></div><div class="entry-progress"><span style="width: 62%"></span></div></article>
+          <article class="entry-card small-entry entry-dark" data-type="note" data-entry="the-side-quest-is-the-point"><div class="entry-body"><div class="entry-meta"><span class="entry-type">note / 01</span><span>sep 30</span></div><h3>The side quest is the point</h3><p>On detours, rabbit holes, and the productivity of being delightfully lost.</p><button class="entry-link" data-open-entry="the-side-quest-is-the-point">open note <span>↗</span></button></div><span class="entry-question">?</span></article>
+        </div>
+        <p class="empty-state" data-empty-state hidden>No entries here yet. Which is kind of the point. <button data-filter="all">show everything</button></p>
+        <div class="archive-footer"><span>06 entries / and counting</span><a class="text-link" href="#contact">want the next one? subscribe <span>↗</span></a></div>
+      </section>
+
+      <section class="projects section-shell" id="projects" aria-labelledby="projects-title">
+        <div class="section-heading projects-heading"><div><p class="eyebrow"><span class="eyebrow-no">003</span> things made with unreasonable enthusiasm</p><h2 id="projects-title">Work in progress<span class="yellow">.</span></h2></div><div class="project-legend"><span><i class="status-dot status-green"></i> active</span><span><i class="status-dot status-yellow"></i> paused</span><span><i class="status-dot status-blue"></i> shipped</span></div></div>
+        <div class="project-list">
+          <article class="project-row" data-status="active"><div class="project-index">01</div><div class="project-main"><div class="project-title-line"><h3>LINEUP</h3><span class="status-tag active">active</span></div><p>A social utility for finding and organizing pickup matches across sports in Brazil. Less “network”, more “text your friends and actually play”.</p><div class="project-tags"><span>product</span><span>mobile</span><span>community</span></div></div><div class="project-side"><div class="mini-ui lineup-ui"><span class="mini-ui-title">next match</span><strong>basquete / 19:30</strong><span>6 spots left <b>→</b></span></div><button class="project-open" data-open-project="lineup">view case study <span>↗</span></button></div></article>
+          <article class="project-row" data-status="active"><div class="project-index">02</div><div class="project-main"><div class="project-title-line"><h3>THE SECOND BRAIN CELL</h3><span class="status-tag active">active</span></div><p>A tiny AI chess coach that talks about the position like a patient friend, not a machine that wants to prove a point.</p><div class="project-tags"><span>AI</span><span>chess</span><span>learning</span></div></div><div class="project-side"><div class="mini-ui chess-ui"><span class="chess-piece">♞</span><span class="chess-copy">why this move?<br /><strong>let's look closer.</strong></span></div><button class="project-open" data-open-project="second-brain-cell">see the thinking <span>↗</span></button></div></article>
+          <article class="project-row" data-status="paused"><div class="project-index">03</div><div class="project-main"><div class="project-title-line"><h3>CLOSE / MONTH</h3><span class="status-tag paused">paused</span></div><p>A gentle automation that turns messy monthly transactions into a clear “what happened?” report. Still deciding if it wants to be a product.</p><div class="project-tags"><span>automation</span><span>data</span><span>tool</span></div></div><div class="project-side"><div class="mini-ui terminal-ui"><span>$ close --month=11</span><span class="terminal-green">&gt; 3 patterns found</span><span>&gt; one question remains_</span></div><button class="project-open" data-open-project="close-month">read the write-up <span>↗</span></button></div></article>
+          <article class="project-row project-idea"><div class="project-index">04</div><div class="project-main"><div class="project-title-line"><h3>???</h3><span class="status-tag idea">incoming</span></div><p>A blank slot for the next thing that won't leave me alone.</p></div><div class="project-side idea-mark">✳</div></article>
+        </div>
+      </section>
+
+      <section class="now section-shell" id="now" aria-labelledby="now-title">
+        <div class="now-poster"><div class="poster-label">FIELD REPORT<br />28 / 11 / 26</div><div class="poster-illustration"><span class="sun"></span><span class="mountain mountain-one"></span><span class="mountain mountain-two"></span><span class="poster-eye">◉</span></div><p>there is no<br /><strong>final version</strong><br />of a person.</p><span class="poster-signature">— p.r.</span></div>
+        <div class="now-copy"><p class="eyebrow"><span class="eyebrow-no">004</span> a snapshot, not a personality test</p><h2 id="now-title">Right now<span class="pink">.</span></h2><p class="now-lede">The small list that keeps changing while this page stays open.</p><div class="now-list"><div class="now-item"><span class="now-label">reading</span><strong>Ways of Seeing</strong><span class="now-detail">— John Berger, slowly</span></div><div class="now-item"><span class="now-label">building</span><strong>the next version of this place</strong><span class="now-detail">— less portfolio, more observatory</span></div><div class="now-item"><span class="now-label">thinking about</span><strong>how to make room for chance</strong><span class="now-detail">— without calling it a strategy</span></div><div class="now-item"><span class="now-label">listening to</span><strong>songs that feel like green lights</strong><span class="now-detail">— a very unscientific playlist</span></div></div><a class="text-link" href="#contact">ask me what I'm into <span>↗</span></a></div>
+      </section>
+
+      <section class="about section-shell" id="about" aria-labelledby="about-title">
+        <div class="about-copy"><p class="eyebrow"><span class="eyebrow-no">005</span> context, for the curious</p><h2 id="about-title">Hi, I'm Paulo<span class="red">.</span></h2><p class="about-lede">I make things to understand what I think. Sometimes that means an app, sometimes a paragraph, sometimes an elaborate system for choosing what to have for lunch.</p><p>PRIWORLD is the public edge of that practice: a place to leave breadcrumbs, share the process, and keep unfinished work from disappearing just because it isn't polished yet.</p><div class="about-facts"><span><b>01</b> curious by default</span><span><b>02</b> allergic to empty dashboards</span><span><b>03</b> currently in beta</span></div></div><div class="about-collage" role="img" aria-label="A collage representing Paulo's creative practice"><div class="collage-paper paper-back"></div><div class="collage-paper paper-front"><span class="collage-small">THIS IS A</span><strong>WORK<br />IN<br />PROGRESS</strong><span class="collage-arrow">↘</span></div><span class="collage-tape"></span><span class="collage-caption">made by hand<br />in Curitiba</span></div>
+      </section>
+
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <div class="contact-inner section-shell"><p class="eyebrow"><span class="eyebrow-no">006</span> open line</p><h2 id="contact-title">Have a thought?<br /><span>Send it my way.</span></h2><p class="contact-intro">For new ideas, interesting links, friendly hellos, or a reason to leave the house and make something together.</p><form class="subscribe-form" data-subscribe-form><label for="email">Get the next note in your inbox <span>no noise, just the good stuff.</span></label><div class="input-row"><input id="email" name="email" type="email" placeholder="you@somewhere.com" required /><button type="submit">subscribe <span>↗</span></button></div><p class="form-message" data-form-message role="status" aria-live="polite"></p></form><div class="contact-bottom"><div class="contact-links"><a href="mailto:hello@priworld.studio">email <span>↗</span></a><a href="https://github.com/pricardocodes" target="_blank" rel="noreferrer">github <span>↗</span></a><a href="https://www.linkedin.com" target="_blank" rel="noreferrer">linkedin <span>↗</span></a><a href="#top">back to top ↑</a></div><span class="contact-note">if it matters, write it down.</span></div></div>
+      </section>
+    </main>
+
+    <footer class="site-footer"><div><span class="footer-brand">PRIWORLD</span><span>an unfinished archive by Paulo Ricardo</span></div><div><span>© 2026</span><span>made with attention, not a content strategy</span></div></footer>
+
+    <dialog class="entry-dialog" data-dialog aria-labelledby="dialog-title" aria-describedby="dialog-deck">
+      <button class="dialog-close" data-close-dialog aria-label="Close detail">×</button>
+      <div class="dialog-kicker" data-dialog-kicker></div><h2 id="dialog-title" data-dialog-title></h2><p class="dialog-deck" id="dialog-deck" data-dialog-deck></p><div class="dialog-rule"></div><div class="dialog-content" data-dialog-content></div><div class="dialog-footer"><span data-dialog-date></span><button class="text-link" data-close-dialog>back to archive <span>↗</span></button></div>
+    </dialog>
+    <div class="dialog-backdrop" data-dialog-backdrop hidden></div>
+    <script src="./script.js"></script>
+  </body>
 </html>
