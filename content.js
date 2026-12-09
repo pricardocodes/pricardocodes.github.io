@@ -188,6 +188,8 @@ The product is deliberately small. Find a match nearby, see who is going, fill t
       status: 'active',
       description: 'A tiny AI chess coach that talks about the position like a patient friend, not a machine that wants to prove a point.',
       tags: ['AI', 'chess', 'learning'],
+      image: 'assets/images/coachess.png',
+      imageAlt: 'The AI Chess Coach overview: the current training mission and a rapid scoresheet',
       button: 'see the thinking',
       label: 'experiment / project 02',
       deck: 'A tiny AI chess coach that talks about the position like a patient friend.',
@@ -197,6 +199,8 @@ The product is deliberately small. Find a match nearby, see who is going, fill t
 Most chess tools are very good at telling you what the best move was. This one is interested in the more human question: what did you see, and what did you miss?
 
 The coach uses questions, not verdicts. It is less engine room, more quiet table by the window.
+
+![The coach's overview page: one mission at a time, built from your own games.](assets/images/coachess.png)
 `,
     },
     {
