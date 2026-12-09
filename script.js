@@ -1,39 +1,115 @@
-const entries = {
-  'attention-is-a-place': {
-    kicker: 'featured / essay / 01',
-    title: 'Attention is a place you can visit',
-    deck: "What if focus isn't a muscle to train, but a room we learn how to enter?",
-    date: 'november 26, 2026',
-    content: `<p>I used to think attention was something I either had or didn't have. A little battery icon hovering somewhere behind my eyes. Full, empty, broken, recharged.</p><p>Now I think of it more like a place. A room with a door. Sometimes the room is loud and crowded. Sometimes somebody has moved all the furniture. But it is still there, waiting for a different arrangement.</p><p class="pullquote">The work is not always to concentrate harder. Sometimes it is to make the room worth entering.</p><p>This is a note about the tiny rituals that make that possible: putting the phone in another room, opening a document with no plan, taking a walk until a thought stops trying to perform. Nothing revolutionary. Just a few ways of leaving breadcrumbs back to yourself.</p>`
-  },
-  'the-good-enough-draft': {
-    kicker: 'note / 04', title: 'The good-enough draft', deck: 'A small defence of shipping the thing before it becomes a monument.', date: 'november 19, 2026',
-    content: `<p>There is a very specific kind of procrastination that looks like care. You keep polishing the edges because the centre is still asking a difficult question.</p><p>The good-enough draft is not a compromise. It is a doorway. It gets the idea into the world where it can push back, breathe, and become more precise through contact with somebody other than you.</p>`
-  },
-  'a-list-of-small-futures': {
-    kicker: 'fragment / 07', title: 'A list of small futures', deck: 'Things I hope still exist when I am old enough to complain about the internet.', date: 'november 11, 2026',
-    content: `<p>Libraries that stay open late. Notes in the margins of used books. A neighbour who knows how to fix the thing. Websites with one page and a strange little sound.</p><p>More benches. Fewer urgency fonts. People who can change their mind without turning it into a rebrand.</p>`
-  },
-  'making-space-for-bad-ideas': {
-    kicker: 'essay / 03', title: 'Making space for bad ideas', deck: 'The weird, unmarketable, almost-embarrassing ideas are often the ones with oxygen.', date: 'october 29, 2026',
-    content: `<p>Every idea arrives with a tiny committee attached. Is it useful? Is it defensible? Does it look like the sort of thing a person with a good career would make?</p><p>Bad ideas are what happens when you let the committee go home early. They are not necessarily bad at all. They are unoptimized enough to surprise you.</p>`
-  },
-  'building-in-public': {
-    kicker: 'build log / 02', title: 'Building in public, quietly', deck: 'Notes from making a thing before I knew what the thing was for.', date: 'october 14, 2026',
-    content: `<p>There is a version of building in public that turns every half-thought into a launch. This is not that.</p><p>I want to share the middle: the weird names, the wrong turns, the moment a feature becomes a question. The part where a project is less a product and more a way of finding out what you actually care about.</p>`
-  },
-  'the-side-quest-is-the-point': {
-    kicker: 'note / 01', title: 'The side quest is the point', deck: 'On detours, rabbit holes, and the productivity of being delightfully lost.', date: 'september 30, 2026',
-    content: `<p>A side quest is a question that refuses to stay in its lane. It is the article you read while researching something else, the tool you build instead of using the tool you meant to build.</p><p>Some of my favourite work started as an avoidable detour. The trick is noticing when the detour has become the destination.</p>`
+// Renders the archive, projects and "right now" list from content.js.
+// To change what the site says, edit content.js, not this file.
+
+const site = window.PRIWORLD || { now: [], archive: [], projects: [] };
+
+const escapeHtml = (value) => String(value ?? '')
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+// Text with line breaks ("\n") → escaped HTML with <br />.
+const lines = (value) => escapeHtml(value).replace(/\n/g, '<br />');
+
+// **bold**, *italic*, [text](url)
+function inline(text) {
+  return escapeHtml(text)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g, '<em>$1</em>')
+    .replace(/\[(.+?)\]\((.+?)\)/g, (_, label, url) => {
+      const safe = /^(https?:|mailto:|#|\/|\.\/|assets\/)/i.test(url) ? url : '#';
+      return `<a href="${safe}" target="_blank" rel="noreferrer">${label}</a>`;
+    });
+}
+
+// Tiny markdown: paragraphs, ## headings, > quotes, ![caption](image).
+function renderBody(source) {
+  return String(source || '').trim().split(/\n\s*\n/).map((block) => {
+    const text = block.trim();
+    const image = text.match(/^!\[(.*?)\]\((.+?)\)$/);
+    if (image) {
+      const [, caption, src] = image;
+      return `<figure class="dialog-figure"><img src="${escapeHtml(src)}" alt="${escapeHtml(caption)}" loading="lazy" />${caption ? `<figcaption>${inline(caption)}</figcaption>` : ''}</figure>`;
+    }
+    if (text.startsWith('## ')) return `<h3>${inline(text.slice(3))}</h3>`;
+    if (text.startsWith('>')) return `<p class="pullquote">${inline(text.replace(/^>\s?/gm, ''))}</p>`;
+    return `<p>${inline(text).replace(/\n/g, '<br />')}</p>`;
+  }).join('');
+}
+
+const pad = (n) => String(n).padStart(2, '0');
+
+// ─── Now ───────────────────────────────────────────────────────
+const nowList = document.querySelector('[data-now-list]');
+if (nowList) {
+  nowList.innerHTML = site.now.map((item) => `
+    <div class="now-item"><span class="now-label">${escapeHtml(item.label)}</span><strong>${escapeHtml(item.title)}</strong>${item.detail ? `<span class="now-detail">${escapeHtml(item.detail)}</span>` : ''}</div>`).join('');
+}
+
+// ─── Archive ───────────────────────────────────────────────────
+function decorHtml(entry) {
+  const text = entry.decorText;
+  switch (entry.decor) {
+    case 'stamp': return `<span class="entry-stamp">${lines(text || 'send\nit')}</span>`;
+    case 'pencil': return '<span class="entry-pencil">✎</span>';
+    case 'scribble': return `<div class="entry-scribble">${lines(text || 'hmm')}</div>`;
+    case 'progress': return `<div class="entry-progress"><span style="width: ${Math.max(0, Math.min(100, Number(text) || 0))}%"></span></div>`;
+    case 'question': return '<span class="entry-question">?</span>';
+    default: return '';
   }
-};
+}
 
-const projects = {
-  lineup: { kicker: 'case study / project 01', title: 'LINEUP', deck: 'A social utility for finding and organizing pickup matches across sports in Brazil.', date: 'active / since may 2026', content: `<p>LINEUP started with a very ordinary frustration: everybody wants to play, nobody wants to be the person who organizes it.</p><p>The product is deliberately small. Find a match nearby, see who is going, fill the last spots, show up. The interesting design problem is not adding more social features — it is lowering the friction between “we should play sometime” and an actual Tuesday night.</p>` },
-  'second-brain-cell': { kicker: 'experiment / project 02', title: 'THE SECOND BRAIN CELL', deck: 'A tiny AI chess coach that talks about the position like a patient friend.', date: 'active / since august 2026', content: `<p>Most chess tools are very good at telling you what the best move was. This one is interested in the more human question: what did you see, and what did you miss?</p><p>The coach uses questions, not verdicts. It is less engine room, more quiet table by the window.</p>` },
-  'close-month': { kicker: 'write-up / project 03', title: 'CLOSE / MONTH', deck: 'A gentle automation that turns messy monthly transactions into a clear “what happened?” report.', date: 'paused / last touched oct 2026', content: `<p>Close / Month was an attempt to make financial admin feel less like a punishment and more like a short act of noticing.</p><p>The prototype works. The unresolved question is whether it should become a product, a personal tool, or a small open-source ritual. For now, it lives in the drawer marked “not yet”.</p>` }
-};
+const archiveGrid = document.querySelector('[data-archive-grid]');
+const featuredEntry = site.archive.find((entry) => entry.featured);
+if (archiveGrid) {
+  archiveGrid.innerHTML = site.archive.map((entry, i) => {
+    const meta = `<div class="entry-meta"><span class="entry-type">${escapeHtml(entry.label || entry.type)}</span><span>${escapeHtml(entry.date)}</span></div>`;
+    const open = `<button class="entry-link" data-open-entry="${escapeHtml(entry.id)}">${escapeHtml(entry.button || 'read the piece')} <span>↗</span></button>`;
+    const image = entry.image ? `<img src="${escapeHtml(entry.image)}" alt="${escapeHtml(entry.imageAlt || '')}" loading="lazy" />` : '';
 
+    if (entry === featuredEntry) {
+      const visual = image
+        ? `<div class="entry-visual visual-photo">${image}<span class="visual-number">${pad(i + 1)}</span></div>`
+        : `<div class="entry-visual visual-yellow"><span class="visual-number">${pad(i + 1)}</span><span class="visual-word">${lines(entry.bigWord || 'STAY\nCURIOUS')}</span><span class="visual-doodle">↗</span></div>`;
+      return `<article class="feature-entry entry-card" data-type="${escapeHtml(entry.type)}">${visual}<div class="entry-body">${meta}<h3>${escapeHtml(entry.title)}</h3><p>${escapeHtml(entry.summary)}</p>${open}</div></article>`;
+    }
+
+    const color = ['red', 'paper', 'blue', 'green', 'dark'].includes(entry.color) ? entry.color : 'paper';
+    const cover = image ? `<div class="entry-cover">${image}</div>` : '';
+    return `<article class="entry-card small-entry entry-${color}${image ? ' has-cover' : ''}" data-type="${escapeHtml(entry.type)}">${cover}<div class="entry-body">${meta}<h3>${escapeHtml(entry.title)}</h3><p>${escapeHtml(entry.summary)}</p>${open}</div>${decorHtml(entry)}</article>`;
+  }).join('');
+}
+
+// Filter buttons with automatic counts.
+const filterBar = document.querySelector('[data-filter-bar]');
+const filterTypes = [['all', 'all'], ['essay', 'essays'], ['note', 'notes'], ['fragment', 'fragments'], ['log', 'logs']];
+if (filterBar) {
+  filterBar.innerHTML = '<span class="filter-label">sort by</span>' + filterTypes.map(([type, name]) => {
+    const count = type === 'all' ? site.archive.length : site.archive.filter((entry) => entry.type === type).length;
+    return `<button class="filter-button${type === 'all' ? ' is-active' : ''}" data-filter="${type}" aria-pressed="${type === 'all'}">${name} <span>${pad(count)}</span></button>`;
+  }).join('');
+}
+const archiveCount = document.querySelector('[data-archive-count]');
+if (archiveCount) archiveCount.textContent = `${pad(site.archive.length)} entries / and counting`;
+
+// ─── Projects ──────────────────────────────────────────────────
+const statusNames = { active: 'active', paused: 'paused', shipped: 'shipped', idea: 'incoming' };
+const projectList = document.querySelector('[data-project-list]');
+if (projectList) {
+  projectList.innerHTML = site.projects.map((project, i) => {
+    const status = statusNames[project.status] ? project.status : 'idea';
+    const tags = (project.tags || []).length ? `<div class="project-tags">${project.tags.map((tag) => `<span>${escapeHtml(tag)}</span>`).join('')}</div>` : '';
+    const main = `<div class="project-index">${pad(i + 1)}</div><div class="project-main"><div class="project-title-line"><h3>${escapeHtml(project.name)}</h3><span class="status-tag ${status}">${statusNames[status]}</span></div><p>${escapeHtml(project.description)}</p>${tags}</div>`;
+    if (!project.body) {
+      return `<article class="project-row project-idea">${main}<div class="project-side idea-mark">✳</div></article>`;
+    }
+    const preview = project.image
+      ? `<div class="project-image"><img src="${escapeHtml(project.image)}" alt="${escapeHtml(project.imageAlt || '')}" loading="lazy" /></div>`
+      : (project.preview || '');
+    return `<article class="project-row" data-status="${status}">${main}<div class="project-side">${preview}<button class="project-open" data-open-project="${escapeHtml(project.id)}">${escapeHtml(project.button || 'read more')} <span>↗</span></button></div></article>`;
+  }).join('');
+}
+
+// ─── Pop-up ────────────────────────────────────────────────────
 const dialog = document.querySelector('[data-dialog]');
 const dialogBackdrop = document.querySelector('[data-dialog-backdrop]');
 const dialogTitle = document.querySelector('[data-dialog-title]');
@@ -46,16 +122,14 @@ let lastTrigger = null;
 function openDetail(data, trigger) {
   if (!data || !dialog) return;
   lastTrigger = trigger || null;
-  dialogKicker.textContent = data.kicker;
-  dialogTitle.textContent = data.title;
-  dialogDeck.textContent = data.deck;
-  dialogDate.textContent = data.date;
-  dialogContent.innerHTML = data.content;
-  if (typeof dialog.showModal === 'function') {
-    dialog.showModal();
-  } else {
-    dialog.setAttribute('open', '');
-  }
+  dialogKicker.textContent = data.kicker || '';
+  dialogTitle.textContent = data.title || '';
+  dialogDeck.textContent = data.deck || '';
+  dialogDate.textContent = data.date || '';
+  dialogContent.innerHTML = renderBody(data.body);
+  if (typeof dialog.showModal === 'function') dialog.showModal();
+  else dialog.setAttribute('open', '');
+  dialog.scrollTop = 0;
   document.body.classList.add('dialog-open');
   dialogBackdrop.hidden = false;
   document.querySelector('[data-close-dialog]')?.focus();
@@ -72,17 +146,23 @@ function closeDetail() {
 }
 
 document.querySelectorAll('[data-open-entry]').forEach((button) => {
-  button.addEventListener('click', () => openDetail(entries[button.dataset.openEntry], button));
+  button.addEventListener('click', () => {
+    const entry = site.archive.find((item) => item.id === button.dataset.openEntry);
+    if (entry) openDetail({ kicker: entry.label, title: entry.title, deck: entry.summary, date: entry.fullDate || entry.date, body: entry.body }, button);
+  });
 });
 document.querySelectorAll('[data-open-project]').forEach((button) => {
-  button.addEventListener('click', () => openDetail(projects[button.dataset.openProject], button));
+  button.addEventListener('click', () => {
+    const project = site.projects.find((item) => item.id === button.dataset.openProject);
+    if (project) openDetail({ kicker: project.label, title: project.name, deck: project.deck || project.description, date: project.since, body: project.body }, button);
+  });
 });
 document.querySelectorAll('[data-close-dialog]').forEach((button) => button.addEventListener('click', closeDetail));
 dialogBackdrop?.addEventListener('click', closeDetail);
 dialog?.addEventListener('cancel', (event) => { event.preventDefault(); closeDetail(); });
 
+// ─── Filters ───────────────────────────────────────────────────
 const cards = [...document.querySelectorAll('.entry-card')];
-const filterButtons = [...document.querySelectorAll('[data-filter]')];
 const emptyState = document.querySelector('[data-empty-state]');
 function applyFilter(filter) {
   let visible = 0;
@@ -98,8 +178,9 @@ function applyFilter(filter) {
     button.setAttribute('aria-pressed', String(isActive));
   });
 }
-filterButtons.forEach((button) => button.addEventListener('click', () => applyFilter(button.dataset.filter)));
+document.querySelectorAll('[data-filter]').forEach((button) => button.addEventListener('click', () => applyFilter(button.dataset.filter)));
 
+// ─── Subscribe form ────────────────────────────────────────────
 const subscribeForm = document.querySelector('[data-subscribe-form]');
 const formMessage = document.querySelector('[data-form-message]');
 subscribeForm?.addEventListener('submit', (event) => {

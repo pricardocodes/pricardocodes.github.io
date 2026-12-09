@@ -1,0 +1,226 @@
+/*
+  PRIWORLD CONTENT
+  ================
+  This is the only file you need to edit to update the site.
+  See README.md ("Updating content") for the full guide.
+
+  Quick rules:
+  - Text goes between quotes '...' or backticks `...` (use backticks for long text).
+  - Every item in a list ends with a comma.
+  - Pictures go in the assets/images/ folder, then you point to them like 'assets/images/my-photo.jpg'.
+
+  Writing the body of a piece (the text that opens in the pop-up):
+    Leave an empty line between paragraphs.
+    ## A heading
+    > A big pull quote
+    ![A caption for the picture](assets/images/my-photo.jpg)
+    **bold**, *italic*, [a link](https://example.com)
+*/
+
+window.PRIWORLD = {
+
+  // ─── RIGHT NOW ─────────────────────────────────────────────
+  now: [
+    { label: 'reading', title: 'Ways of Seeing', detail: '— John Berger, slowly' },
+    { label: 'building', title: 'the next version of this place', detail: '— less portfolio, more observatory' },
+    { label: 'thinking about', title: 'how to make room for chance', detail: '— without calling it a strategy' },
+    { label: 'listening to', title: 'songs that feel like green lights', detail: '— a very unscientific playlist' },
+  ],
+
+  // ─── THE ARCHIVE ───────────────────────────────────────────
+  // Newest first. Fields:
+  //   id        unique, lowercase-with-dashes
+  //   type      'essay' | 'note' | 'fragment' | 'log'
+  //   label     small red text on the card, e.g. 'note / 05'
+  //   date      shown on the card, e.g. 'dec 08'
+  //   fullDate  shown in the pop-up, e.g. 'december 8, 2026'
+  //   title, summary, body
+  //   featured  true = the big card (only the first featured one is big)
+  //   color     'red' | 'paper' | 'blue' | 'green' | 'dark'  (small cards)
+  //   image     optional cover picture, e.g. 'assets/images/desk.jpg'
+  //   imageAlt  optional description of the picture
+  //   decor     optional doodle: 'stamp' | 'pencil' | 'scribble' | 'progress' | 'question'
+  //   decorText text for stamp/scribble; for progress, a number 0-100
+  //   button    optional text of the card's link, e.g. 'open note'
+  //   bigWord   featured card only, the big tilted word(s) when there is no image
+  archive: [
+    {
+      id: 'attention-is-a-place',
+      type: 'essay',
+      label: 'featured / essay',
+      date: 'nov 26, 2026',
+      fullDate: 'november 26, 2026',
+      featured: true,
+      bigWord: 'STAY\nCURIOUS',
+      title: 'Attention is a place you can visit',
+      summary: "What if focus isn't a muscle to train, but a room we learn how to enter?",
+      body: `
+I used to think attention was something I either had or didn't have. A little battery icon hovering somewhere behind my eyes. Full, empty, broken, recharged.
+
+Now I think of it more like a place. A room with a door. Sometimes the room is loud and crowded. Sometimes somebody has moved all the furniture. But it is still there, waiting for a different arrangement.
+
+> The work is not always to concentrate harder. Sometimes it is to make the room worth entering.
+
+This is a note about the tiny rituals that make that possible: putting the phone in another room, opening a document with no plan, taking a walk until a thought stops trying to perform. Nothing revolutionary. Just a few ways of leaving breadcrumbs back to yourself.
+`,
+    },
+    {
+      id: 'the-good-enough-draft',
+      button: 'open note',
+      type: 'note',
+      label: 'note / 04',
+      date: 'nov 19',
+      fullDate: 'november 19, 2026',
+      color: 'red',
+      decor: 'stamp',
+      decorText: 'send\nit',
+      title: 'The good-enough draft',
+      summary: 'A small defence of shipping the thing before it becomes a monument.',
+      body: `
+There is a very specific kind of procrastination that looks like care. You keep polishing the edges because the centre is still asking a difficult question.
+
+The good-enough draft is not a compromise. It is a doorway. It gets the idea into the world where it can push back, breathe, and become more precise through contact with somebody other than you.
+`,
+    },
+    {
+      id: 'a-list-of-small-futures',
+      button: 'read fragment',
+      type: 'fragment',
+      label: 'fragment / 07',
+      date: 'nov 11',
+      fullDate: 'november 11, 2026',
+      color: 'paper',
+      decor: 'pencil',
+      title: 'A list of small futures',
+      summary: 'Things I hope still exist when I am old enough to complain about the internet.',
+      body: `
+Libraries that stay open late. Notes in the margins of used books. A neighbour who knows how to fix the thing. Websites with one page and a strange little sound.
+
+More benches. Fewer urgency fonts. People who can change their mind without turning it into a rebrand.
+`,
+    },
+    {
+      id: 'making-space-for-bad-ideas',
+      button: 'keep reading',
+      type: 'essay',
+      label: 'essay / 03',
+      date: 'oct 29',
+      fullDate: 'october 29, 2026',
+      color: 'blue',
+      decor: 'scribble',
+      decorText: 'hmm\nmaybe',
+      title: 'Making space for bad ideas',
+      summary: 'The weird, unmarketable, almost-embarrassing ideas are often the ones with oxygen.',
+      body: `
+Every idea arrives with a tiny committee attached. Is it useful? Is it defensible? Does it look like the sort of thing a person with a good career would make?
+
+Bad ideas are what happens when you let the committee go home early. They are not necessarily bad at all. They are unoptimized enough to surprise you.
+`,
+    },
+    {
+      id: 'building-in-public',
+      button: 'open log',
+      type: 'log',
+      label: 'build log / 02',
+      date: 'oct 14',
+      fullDate: 'october 14, 2026',
+      color: 'green',
+      decor: 'progress',
+      decorText: 62,
+      title: 'Building in public, quietly',
+      summary: 'Notes from making a thing before I knew what the thing was for.',
+      body: `
+There is a version of building in public that turns every half-thought into a launch. This is not that.
+
+I want to share the middle: the weird names, the wrong turns, the moment a feature becomes a question. The part where a project is less a product and more a way of finding out what you actually care about.
+`,
+    },
+    {
+      id: 'the-side-quest-is-the-point',
+      button: 'open note',
+      type: 'note',
+      label: 'note / 01',
+      date: 'sep 30',
+      fullDate: 'september 30, 2026',
+      color: 'dark',
+      decor: 'question',
+      title: 'The side quest is the point',
+      summary: 'On detours, rabbit holes, and the productivity of being delightfully lost.',
+      body: `
+A side quest is a question that refuses to stay in its lane. It is the article you read while researching something else, the tool you build instead of using the tool you meant to build.
+
+Some of my favourite work started as an avoidable detour. The trick is noticing when the detour has become the destination.
+`,
+    },
+  ],
+
+  // ─── PROJECTS ──────────────────────────────────────────────
+  // Fields:
+  //   id, name, status ('active' | 'paused' | 'shipped' | 'idea')
+  //   description  shown in the list
+  //   tags         list of small words
+  //   image        optional picture shown on the right, e.g. 'assets/images/lineup.png'
+  //   imageAlt     optional description of the picture
+  //   button       text of the link that opens the pop-up
+  //   label, deck, since, body  shown in the pop-up
+  //   preview      advanced: the little HTML widget shown when there is no image
+  projects: [
+    {
+      id: 'lineup',
+      name: 'LINEUP',
+      status: 'active',
+      description: 'A social utility for finding and organizing pickup matches across sports in Brazil. Less “network”, more “text your friends and actually play”.',
+      tags: ['product', 'mobile', 'community'],
+      button: 'view case study',
+      label: 'case study / project 01',
+      deck: 'A social utility for finding and organizing pickup matches across sports in Brazil.',
+      since: 'active / since may 2026',
+      preview: '<div class="mini-ui lineup-ui"><span class="mini-ui-title">next match</span><strong>basquete / 19:30</strong><span>6 spots left <b>→</b></span></div>',
+      body: `
+LINEUP started with a very ordinary frustration: everybody wants to play, nobody wants to be the person who organizes it.
+
+The product is deliberately small. Find a match nearby, see who is going, fill the last spots, show up. The interesting design problem is not adding more social features — it is lowering the friction between “we should play sometime” and an actual Tuesday night.
+`,
+    },
+    {
+      id: 'second-brain-cell',
+      name: 'THE SECOND BRAIN CELL',
+      status: 'active',
+      description: 'A tiny AI chess coach that talks about the position like a patient friend, not a machine that wants to prove a point.',
+      tags: ['AI', 'chess', 'learning'],
+      button: 'see the thinking',
+      label: 'experiment / project 02',
+      deck: 'A tiny AI chess coach that talks about the position like a patient friend.',
+      since: 'active / since august 2026',
+      preview: '<div class="mini-ui chess-ui"><span class="chess-piece">♞</span><span class="chess-copy">why this move?<br /><strong>let\'s look closer.</strong></span></div>',
+      body: `
+Most chess tools are very good at telling you what the best move was. This one is interested in the more human question: what did you see, and what did you miss?
+
+The coach uses questions, not verdicts. It is less engine room, more quiet table by the window.
+`,
+    },
+    {
+      id: 'close-month',
+      name: 'CLOSE / MONTH',
+      status: 'paused',
+      description: 'A gentle automation that turns messy monthly transactions into a clear “what happened?” report. Still deciding if it wants to be a product.',
+      tags: ['automation', 'data', 'tool'],
+      button: 'read the write-up',
+      label: 'write-up / project 03',
+      deck: 'A gentle automation that turns messy monthly transactions into a clear “what happened?” report.',
+      since: 'paused / last touched oct 2026',
+      preview: '<div class="mini-ui terminal-ui"><span>$ close --month=11</span><span class="terminal-green">&gt; 3 patterns found</span><span>&gt; one question remains_</span></div>',
+      body: `
+Close / Month was an attempt to make financial admin feel less like a punishment and more like a short act of noticing.
+
+The prototype works. The unresolved question is whether it should become a product, a personal tool, or a small open-source ritual. For now, it lives in the drawer marked “not yet”.
+`,
+    },
+    {
+      id: 'next',
+      name: '???',
+      status: 'idea',
+      description: "A blank slot for the next thing that won't leave me alone.",
+    },
+  ],
+};
