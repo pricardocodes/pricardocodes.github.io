@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paulo Ricardo</title>
+  <meta name="description" content="Paulo Ricardo: personal website.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◆</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="wrap top">
+    <a class="mark" href="./">pricardocodes</a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Paulo Ricardo</h1>
+      <!-- EDIT: one line about what you do -->
+      <p class="lede">I build software. This is where I keep my projects, notes and ways to reach me.</p>
+    </section>
+
+    <section id="about">
+      <h2>About</h2>
+      <!-- EDIT: a short paragraph or two about yourself -->
+      <p>Write a few sentences about yourself here: what you work on, what you're learning, what you care about.</p>
+    </section>
+
+    <section id="work">
+      <h2>Work</h2>
+      <!-- EDIT: copy an <article> block per project; delete the ones you don't need -->
+      <div class="cards">
+        <article class="card">
+          <h3>Project one</h3>
+          <p>One or two lines on what it is and why it's interesting.</p>
+          <a href="#">View →</a>
+        </article>
+        <article class="card">
+          <h3>Project two</h3>
+          <p>One or two lines on what it is and why it's interesting.</p>
+          <a href="#">View →</a>
+        </article>
+        <article class="card">
+          <h3>Project three</h3>
+          <p>One or two lines on what it is and why it's interesting.</p>
+          <a href="#">View →</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <ul class="links">
+        <li><a href="https://github.com/pricardocodes">GitHub</a></li>
+        <!-- EDIT: add whatever you want public, e.g.
+        <li><a href="mailto:you@example.com">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/your-handle">LinkedIn</a></li>
+        -->
+      </ul>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>© <span id="year"></span> Paulo Ricardo</p>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
