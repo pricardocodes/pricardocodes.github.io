@@ -120,3 +120,83 @@ button { cursor: pointer; }
 .dialog-figure { margin: 1.8rem 0; }
 .dialog-figure img { display: block; width: 100%; height: auto; }
 .dialog-figure figcaption { margin-top: .5rem; color: #756c60; font: italic .72rem var(--mono); }
+
+/* Anchor links land below the sticky header */
+main [id] { scroll-margin-top: 72px; }
+
+/* Menu button: phones only */
+.menu-toggle { display: none; align-items: center; gap: .6rem; padding: .55rem .7rem; border: 1px solid var(--line); color: var(--paper); background: transparent; font: 500 .68rem var(--mono); text-transform: uppercase; letter-spacing: .08em; }
+.menu-toggle-icon, .menu-toggle-icon::before { display: block; width: 16px; height: 2px; background: currentColor; transition: transform .2s ease; }
+.menu-toggle-icon { position: relative; transform: translateY(-3px); }
+.menu-toggle-icon::before { content: ""; position: absolute; top: 6px; }
+.is-open .menu-toggle-icon { transform: translateY(0) rotate(45deg); }
+.is-open .menu-toggle-icon::before { top: 0; transform: rotate(-90deg); }
+
+/* ─── Tablets: stack the side-by-side sections ─── */
+@media (max-width: 900px) {
+  .hero, .about { display: flex; flex-direction: column; align-items: stretch; }
+  .hero-aside { width: min(100%, 460px); margin: 0 auto; }
+  .about-collage { width: min(100%, 460px); margin: 0 auto; }
+}
+
+/* ─── Phones ───────────────────────────────────────────────── */
+@media (max-width: 620px) {
+  /* Header: one compact row, links in a drop-down */
+  .site-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0; min-height: 60px; padding: .6rem 18px; }
+  .menu-toggle { display: inline-flex; }
+  .main-nav { display: none; width: 100%; flex-direction: column; align-items: stretch; gap: 0; padding: .6rem 0 .9rem; font-size: .8rem; }
+  .is-open .main-nav { display: flex; }
+  .main-nav a { padding: .85rem 0; color: var(--paper); }
+  .main-nav a:hover { transform: none; }
+  .main-nav .nav-contact { margin-top: .5rem; padding: .9rem 1rem; text-align: center; }
+
+  /* Less empty space between sections */
+  .hero { gap: 2rem; padding-top: 3rem; padding-bottom: 3.5rem; }
+  .hero-aside { min-height: 380px; }
+  .tilted-left { left: 2%; top: 7%; transform: rotate(2deg); }
+  .index-card { width: 90%; box-shadow: 7px 8px 0 var(--blue); }
+  .sticker { top: 0; right: 0; }
+  .archive, .projects { padding-top: 4.5rem; padding-bottom: 4.5rem; }
+  .section-heading { margin-bottom: 2rem; }
+  .section-description { margin-bottom: 0; }
+
+  /* Filters: one swipeable row */
+  .filter-bar { flex-wrap: nowrap; overflow-x: auto; margin-right: -18px; padding-right: 18px; scrollbar-width: none; }
+  .filter-bar::-webkit-scrollbar { display: none; }
+  .filter-label { width: auto; margin: 0 .3rem 0 0; flex-shrink: 0; }
+  .filter-button { flex-shrink: 0; }
+  .entry-card:hover { transform: none; }
+
+  /* Projects: full width, number above the title */
+  .projects { width: 100%; }
+  .project-row { display: block; padding: 2rem 0; }
+  .project-row:hover { padding-left: 0; padding-right: 0; background: none; }
+  .project-index { margin-bottom: .6rem; padding: 0; }
+  .project-main h3 { font-size: 2.1rem; }
+  .project-image { height: 180px; margin: 1.2rem 0 1rem; }
+  .project-idea .idea-mark { justify-content: flex-start; margin-top: 1rem; font-size: 3rem; }
+
+  /* Right now */
+  .now { gap: 3rem; padding-top: 4.5rem; padding-bottom: 2.5rem; }
+  .now-poster { width: calc(100% - 10px); min-height: 410px; box-shadow: 8px 8px 0 var(--yellow); transform: rotate(-1.5deg); }
+  .now-list { margin: 2rem 0; }
+  .now-item { grid-template-columns: 1fr; gap: .3rem; }
+  .now-detail { grid-column: 1; margin-top: 0; }
+
+  /* About */
+  .about { gap: 2.5rem; padding-top: 4rem; padding-bottom: 4.5rem; }
+  .about-lede { font-size: 1.25rem; }
+  .about-collage { min-height: 390px; }
+
+  /* Contact */
+  .contact { padding-top: 4.5rem; }
+  .contact h2 { font-size: clamp(3rem, 14vw, 5rem); }
+  .contact h2 span { transform: rotate(-1.5deg); }
+  .subscribe-form { margin-top: 2.5rem; }
+  .contact-bottom { margin-top: 3.5rem; }
+  .contact-links { gap: 1rem 1.2rem; }
+
+  /* Pop-up */
+  .entry-dialog { box-shadow: 6px 6px 0 var(--red); }
+  .dialog-close { top: .4rem; right: .5rem; padding: .4rem .6rem; }
+}

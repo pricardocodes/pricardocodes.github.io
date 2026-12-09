@@ -180,6 +180,20 @@ function applyFilter(filter) {
 }
 document.querySelectorAll('[data-filter]').forEach((button) => button.addEventListener('click', () => applyFilter(button.dataset.filter)));
 
+// ─── Mobile menu ───────────────────────────────────────────────
+const header = document.querySelector('[data-header]');
+const menuToggle = document.querySelector('[data-menu-toggle]');
+function setMenu(open) {
+  header?.classList.toggle('is-open', open);
+  menuToggle?.setAttribute('aria-expanded', String(open));
+  if (menuToggle) menuToggle.querySelector('.menu-toggle-label').textContent = open ? 'close' : 'menu';
+}
+menuToggle?.addEventListener('click', () => setMenu(!header.classList.contains('is-open')));
+document.querySelectorAll('.main-nav a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
+document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && header?.classList.contains('is-open')) { setMenu(false); menuToggle.focus(); } });
+document.addEventListener('click', (event) => { if (header?.classList.contains('is-open') && !header.contains(event.target)) setMenu(false); });
+window.matchMedia('(min-width: 621px)').addEventListener('change', (event) => { if (event.matches) setMenu(false); });
+
 // ─── Subscribe form ────────────────────────────────────────────
 const subscribeForm = document.querySelector('[data-subscribe-form]');
 const formMessage = document.querySelector('[data-form-message]');
