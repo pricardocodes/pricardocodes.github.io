@@ -21,10 +21,10 @@ window.PRIWORLD = {
 
   // ─── RIGHT NOW ─────────────────────────────────────────────
   now: [
-    { label: 'reading', title: 'Ways of Seeing', detail: '— John Berger, slowly' },
+    { label: 'reading', title: 'Pedro Páramo', detail: '— Juan Rulfo' },
     { label: 'building', title: 'the next version of this place', detail: '— less portfolio, more observatory' },
     { label: 'thinking about', title: 'how to make room for chance', detail: '— without calling it a strategy' },
-    { label: 'listening to', title: 'songs that feel like green lights', detail: '— a very unscientific playlist' },
+    { label: 'listening to', title: 'NITROUS', detail: '— Don Toliver' },
   ],
 
   // ─── THE ARCHIVE ───────────────────────────────────────────
