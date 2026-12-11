@@ -184,7 +184,7 @@ The product is deliberately small. Find a match nearby, see who is going, fill t
     },
     {
       id: 'second-brain-cell',
-      name: 'THE SECOND BRAIN CELL',
+      name: 'Coachess',
       status: 'active',
       description: 'A tiny AI chess coach that talks about the position like a patient friend, not a machine that wants to prove a point.',
       tags: ['AI', 'chess', 'learning'],
@@ -196,10 +196,11 @@ The product is deliberately small. Find a match nearby, see who is going, fill t
       since: 'active / since august 2026',
       preview: '<div class="mini-ui chess-ui"><span class="chess-piece">♞</span><span class="chess-copy">why this move?<br /><strong>let\'s look closer.</strong></span></div>',
       body: `
-Most chess tools are very good at telling you what the best move was. This one is interested in the more human question: what did you see, and what did you miss?
+i play chess, more than that, i have this obsession with always getting better at it. in chess, the most valuable way to improve quickly is to review your own games and understand your mistakes so they dont happen again, also tactical puzzles but thats another conversation. thing is, i saw this avenue of growth that i was not fully exploring since chess.com is a capitalist monopoly on chess so you can only review your games if you pay, and even if it was free like lichess', it only returns evaluation of the move, not WHY was z better than x, why was my idea when playing x wrong, etc. i really felt that this was lacking and i figured hey, why not build it myself?
 
-The coach uses questions, not verdicts. It is less engine room, more quiet table by the window.
+challenge was clear: retrieve the games i play via lichess/chess.com API, run a stockfish engine evaluation and on top of that add a conversational LLM that could provide me insight into the position. plus, since i have a BI background, have analytics to track my progress as player. For this project I used docker, claude for coding and the LLM used was deepseek via API.
 
+one of the biggest challenges was making the coach actually understand what it was analysing without hallucinating chess knowledge. i didnt train a chess-specific model, nor did i need to. instead, the coach combines deepseek's existing general chess knowledge with stockfish and a set of chess rules and detectors written directly into the app. stockfish handles evaluations, best moves and variations, while custom code identifies tactical motifs, hanging pieces, game phases, opening theory, move classifications and recurring weaknesses. the LLM acts purely as the conversational layer: it receives structured, pre-computed chess facts and turns them into explanations, rather than evaluating positions or coming up with variations on its own. i also implemented strict prompting and automated verification to check move legality, tactical claims, material assessments and variations before an answer reaches me. essentially, i built an ecosystem around a general-purpose LLM that gives it reliable chess knowledge and keeps it accountable. making the coach smarter is less about training the model and more about improving the chess logic, detectors and lessons behind it.
 ![The coach's overview page: one mission at a time, built from your own games.](assets/images/coachess.png)
 `,
     },
