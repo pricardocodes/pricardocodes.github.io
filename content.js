@@ -171,6 +171,7 @@ Some of my favourite work started as an avoidable detour. The trick is noticing 
       status: 'active',
       description: 'A social utility for finding and organizing pickup matches across sports in Brazil. Less “network”, more “text your friends and actually play”.',
       tags: ['product', 'mobile', 'community'],
+      image: 'assets/images/lineup.png',
       button: 'view case study',
       label: 'case study / project 01',
       deck: 'A social utility for finding and organizing pickup matches across sports in Brazil.',
