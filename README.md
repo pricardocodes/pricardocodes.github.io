@@ -54,6 +54,28 @@ Second paragraph, with **bold**, *italic* and [a link](https://example.com).
 
 Filter counts and the "entries / and counting" number update by themselves. Put `featured: true` on the one entry that should be the big card.
 
+### Add a book or a review (the shelf)
+
+In `content.js`, find `shelf: [` and add a line for each book you finish, in the order you read them:
+
+```js
+{ title: 'Pedro Páramo', author: 'Juan Rulfo', year: 2026 },
+```
+
+To add a review, give the book a `review` (and optionally a `rating` from 1 to 5 and a `finished` date). The review is written like an archive entry's `body`:
+
+```js
+{ title: 'O processo', author: 'Franz Kafka', year: 2026, finished: 'february 2026', rating: 4, review: `
+First paragraph of the review.
+
+> A line worth quoting.
+
+Second paragraph.
+` },
+```
+
+Books with a review get a red bookmark ribbon on their spine. A new `year` starts a new shelf automatically, with the newest year on top.
+
 ### Projects and "right now"
 
 Same idea: edit the `projects` and `now` lists in `content.js`. A project can have an `image` (shown on the right instead of the little widget) and a `status` of `active`, `paused`, `shipped` or `idea`. A project without a `body` shows as a blank "incoming" slot.

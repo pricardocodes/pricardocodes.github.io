@@ -27,6 +27,34 @@ window.PRIWORLD = {
     { label: 'listening to', title: 'NITROUS', detail: '— Don Toliver' },
   ],
 
+  // ─── THE SHELF (readings) ─────────────────────────────────
+  // One line per book, in the order you read them. Fields:
+  //   title, author, year     required
+  //   finished                optional, e.g. 'march 2026'
+  //   rating                  optional, 1 to 5
+  //   short                   optional, the author's name as printed on the spine
+  //                           (otherwise the last word of the author's name)
+  //   review                  optional; write it like a piece's body (see the top of this file)
+  //
+  // To add a review, give the book a review field, like this:
+  //   { title: 'O processo', author: 'Franz Kafka', year: 2026, rating: 4, review: `
+  //   First paragraph.
+  //
+  //   Second paragraph.
+  //   ` },
+  shelf: [
+    { title: 'O processo', author: 'Franz Kafka', year: 2026 },
+    { title: 'A hora da estrela', author: 'Clarice Lispector', year: 2026 },
+    { title: 'Cem anos de solidão', author: 'Gabriel García Márquez', short: 'García Márquez', year: 2026 },
+    { title: 'Things Fall Apart', author: 'Chinua Achebe', year: 2026 },
+    { title: 'A cabeça do santo', author: 'Socorro Acioli', year: 2026 },
+    { title: 'Memórias póstumas de Brás Cubas', author: 'Machado de Assis', short: 'Machado', year: 2026 },
+    { title: 'Blood Meridian', author: 'Cormac McCarthy', year: 2026 },
+    { title: 'Véspera', author: 'Carla Madeira', year: 2026 },
+    { title: 'A morte de Ivan Ilitch', author: 'Liev Tolstói', year: 2026 },
+    { title: 'Memórias do subsolo', author: 'Fiódor Dostoiévski', year: 2026 },
+  ],
+
   // ─── THE ARCHIVE ───────────────────────────────────────────
   // Newest first. Fields:
   //   id        unique, lowercase-with-dashes
@@ -171,7 +199,7 @@ Some of my favourite work started as an avoidable detour. The trick is noticing 
       status: 'active',
       description: 'A social utility for finding and organizing pickup matches across sports in Brazil. Less “network”, more “text your friends and actually play”.',
       tags: ['product', 'mobile', 'community'],
-      image: 'assets/images/lineup.png',
+      image: 'assets/images/lineup.jpeg',
       button: 'view case study',
       label: 'case study / project 01',
       deck: 'A social utility for finding and organizing pickup matches across sports in Brazil.',
@@ -202,6 +230,7 @@ i play chess, more than that, i have this obsession with always getting better a
 challenge was clear: retrieve the games i play via lichess/chess.com API, run a stockfish engine evaluation and on top of that add a conversational LLM that could provide me insight into the position. plus, since i have a BI background, have analytics to track my progress as player. For this project I used docker, claude for coding and the LLM used was deepseek via API.
 
 one of the biggest challenges was making the coach actually understand what it was analysing without hallucinating chess knowledge. i didnt train a chess-specific model, nor did i need to. instead, the coach combines deepseek's existing general chess knowledge with stockfish and a set of chess rules and detectors written directly into the app. stockfish handles evaluations, best moves and variations, while custom code identifies tactical motifs, hanging pieces, game phases, opening theory, move classifications and recurring weaknesses. the LLM acts purely as the conversational layer: it receives structured, pre-computed chess facts and turns them into explanations, rather than evaluating positions or coming up with variations on its own. i also implemented strict prompting and automated verification to check move legality, tactical claims, material assessments and variations before an answer reaches me. essentially, i built an ecosystem around a general-purpose LLM that gives it reliable chess knowledge and keeps it accountable. making the coach smarter is less about training the model and more about improving the chess logic, detectors and lessons behind it.
+
 ![The coach's overview page: one mission at a time, built from your own games.](assets/images/coachess.png)
 `,
     },

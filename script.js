@@ -1,7 +1,7 @@
 // Renders the archive, projects and "right now" list from content.js.
 // To change what the site says, edit content.js, not this file.
 
-const site = window.PRIWORLD || { now: [], archive: [], projects: [] };
+const site = Object.assign({ now: [], archive: [], projects: [], shelf: [] }, window.PRIWORLD);
 
 const escapeHtml = (value) => String(value ?? '')
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -109,6 +109,28 @@ if (projectList) {
   }).join('');
 }
 
+// ─── Shelf ─────────────────────────────────────────────────────
+const spineColors = ['red', 'yellow', 'blue', 'green', 'pink', 'paper', 'dark'];
+const spineHeights = [300, 272, 326, 288, 312, 262, 296];
+const shelfEl = document.querySelector('[data-shelf]');
+if (shelfEl) {
+  const years = [...new Set(site.shelf.map((book) => book.year))].sort((a, b) => b - a);
+  shelfEl.innerHTML = years.map((year) => {
+    const books = site.shelf.map((book, index) => ({ book, index })).filter(({ book }) => book.year === year);
+    const reviewed = books.filter(({ book }) => book.review).length;
+    const spines = books.map(({ book, index }, i) => {
+      const color = spineColors[index % spineColors.length];
+      const height = spineHeights[index % spineHeights.length];
+      const width = Math.round(Math.min(84, Math.max(58, 46 + book.title.length * 1.1)));
+      const short = book.short || String(book.author || '').trim().split(/\s+/).pop();
+      return `<li><button class="spine spine-${color}${book.review ? ' has-review' : ''}" style="--h: ${height}px; --w: ${width}px" data-open-book="${index}"><span class="spine-title">${escapeHtml(book.title)}</span><span class="spine-author">${escapeHtml(short)}</span><span class="visually-hidden">, ${escapeHtml(book.author)}${book.review ? ', review written' : ''}</span></button></li>`;
+    }).join('');
+    return `<div class="shelf-year"><div class="shelf-year-head"><h3>${escapeHtml(year)}</h3><span>${pad(books.length)} books / ${pad(reviewed)} reviews</span></div><ul class="shelf-row" aria-label="Books read in ${escapeHtml(year)}">${spines}</ul></div>`;
+  }).join('');
+}
+const shelfSummary = document.querySelector('[data-shelf-summary]');
+if (shelfSummary) shelfSummary.textContent = 'Everything I finished, in the order I read it. Pick a spine to see what I thought. A ribbon means there’s a review.';
+
 // ─── Pop-up ────────────────────────────────────────────────────
 const dialog = document.querySelector('[data-dialog]');
 const dialogBackdrop = document.querySelector('[data-dialog-backdrop]');
@@ -155,6 +177,20 @@ document.querySelectorAll('[data-open-project]').forEach((button) => {
   button.addEventListener('click', () => {
     const project = site.projects.find((item) => item.id === button.dataset.openProject);
     if (project) openDetail({ kicker: project.label, title: project.name, deck: project.deck || project.description, date: project.since, body: project.body }, button);
+  });
+});
+document.querySelectorAll('[data-open-book]').forEach((button) => {
+  button.addEventListener('click', () => {
+    const book = site.shelf[Number(button.dataset.openBook)];
+    if (!book) return;
+    const stars = book.rating ? ` / ${'★'.repeat(book.rating)}${'☆'.repeat(Math.max(0, 5 - book.rating))}` : '';
+    openDetail({
+      kicker: `the shelf / ${book.year}${stars}`,
+      title: book.title,
+      deck: book.author,
+      date: book.finished ? `finished ${book.finished}` : `read in ${book.year}`,
+      body: book.review || '*No review yet. Finished it, still thinking about it.*',
+    }, button);
   });
 });
 document.querySelectorAll('[data-close-dialog]').forEach((button) => button.addEventListener('click', closeDetail));
