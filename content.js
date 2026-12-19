@@ -181,7 +181,7 @@ A side quest is a question that refuses to stay in its lane. It is the article y
 Some of my favourite work started as an avoidable detour. The trick is noticing when the detour has become the destination.
 `,
     },
-  ],
+  ], 
 
   // ─── PROJECTS ──────────────────────────────────────────────
   // Fields:
@@ -199,8 +199,8 @@ Some of my favourite work started as an avoidable detour. The trick is noticing 
       name: 'LINEUP',
       status: 'active',
       description: 'A social utility for finding and organizing pickup matches across sports in Brazil. Less “network”, more “text your friends and actually play”.',
-      tags: ['product', 'mobile', 'community'],
-      image: 'assets/images/lineup.jpeg',
+      tags: ['app', 'react', 'branding', 'backend'],
+      image: 'assets/images/lineup.jpeg','assets/images/lineupweb.jpeg',
       button: 'view case study',
       label: 'case study / project 01',
       deck: 'A social utility for finding and organizing pickup matches across sports in Brazil.',
@@ -220,7 +220,7 @@ for testers (still hasn't happened). anyway, you can check out lineup at lineups
       name: 'Coachess',
       status: 'active',
       description: 'A tiny AI chess coach that talks about the position like a patient friend, not a machine that wants to prove a point.',
-      tags: ['AI', 'chess', 'learning'],
+      tags: ['LLM', 'chess', 'analytics'],
       image: 'assets/images/coachess.png',
       imageAlt: 'The AI Chess Coach overview: the current training mission and a rapid scoresheet',
       button: 'see the thinking',
@@ -239,20 +239,21 @@ one of the biggest challenges was making the coach actually understand what it w
 `,
     },
     {
-      id: 'close-month',
-      name: 'CLOSE / MONTH',
+      id: 'sugargp',
+      name: 'SugarGP',
       status: 'paused',
-      description: 'A gentle automation that turns messy monthly transactions into a clear “what happened?” report. Still deciding if it wants to be a product.',
-      tags: ['automation', 'data', 'tool'],
+      description: 'A first shot at game dev.',
+      tags: ['3d', 'AI', 'GODOT', 'JS'],
+      image: 'assets/images/SGP.png',
       button: 'read the write-up',
-      label: 'write-up / project 03',
-      deck: 'A gentle automation that turns messy monthly transactions into a clear “what happened?” report.',
+      label: 'game / project 03',
+      deck: 'An actual simcade set at a candy world.',
       since: 'paused / last touched oct 2026',
       preview: '<div class="mini-ui terminal-ui"><span>$ close --month=11</span><span class="terminal-green">&gt; 3 patterns found</span><span>&gt; one question remains_</span></div>',
       body: `
-Close / Month was an attempt to make financial admin feel less like a punishment and more like a short act of noticing.
-
-The prototype works. The unresolved question is whether it should become a product, a personal tool, or a small open-source ritual. For now, it lives in the drawer marked “not yet”.
+SugarGP is a very silly attemp at game dev. I played a lot of mario kart ds as a kid and i liked so much the design of every track, every kart. However, Id get by without the power ups and funky steering/drifting and track traps.
+What I always wanted is a silly game with actual racing, where grip, ideal racing lines matter and car handling is satisfactory for players that value a little more realism (not so much). SugarGP is an attempt at that and I enjoyed very much world-building this project.
+This project got benched for complications related to 3d assets, car handling and AI training. It was a lot of fun, though.
 `,
     },
     {
