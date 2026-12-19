@@ -195,27 +195,29 @@ Some of my favourite work started as an avoidable detour. The trick is noticing 
   //   preview      advanced: the little HTML widget shown when there is no image
   projects: [
     {
-      id: 'lineup',
-      name: 'LINEUP',
-      status: 'active',
-      description: 'A social utility for finding and organizing pickup matches across sports in Brazil. Less “network”, more “text your friends and actually play”.',
-      tags: ['app', 'react', 'branding', 'backend'],
-      image: 'assets/images/lineup.jpeg',
-      button: 'view case study',
-      label: 'case study / project 01',
-      deck: 'A social utility for finding and organizing pickup matches across sports in Brazil.',
-      since: 'active / since may 2026',
-      preview: '<div class="mini-ui lineup-ui"><span class="mini-ui-title">next match</span><strong>basquete / 19:30</strong><span>6 spots left <b>→</b></span></div>',
-      body: `
+  id: 'lineup',
+  name: 'LINEUP',
+  status: 'active',
+  description: 'A social utility for finding and organizing pickup matches across sports in Brazil. Less “network”, more “text your friends and actually play”.',
+  tags: ['app', 'react', 'branding', 'backend'],
+  image: 'assets/images/lineup.jpeg',
+  button: 'view case study',
+  label: 'case study / project 01',
+  deck: 'A social utility for finding and organizing pickup matches across sports in Brazil.',
+  since: 'active / since may 2026',
+  preview: `<div class="mini-ui lineup-ui"><span class="mini-ui-title">next match</span><strong>basquete / 19:30</strong><span>6 spots left <b>→</b></span></div>`,
+  body: `
 lineup was born at a moment where i had been recently layed off, had tons of time and wanted to start creating fun, creative side projects.
 also, developing some tech skills along the way wouldn't hurt. lineup is a social app for pickup games where you create your match and share it with your friends.
 you can create teams, tounaments, organize tactics or even maybe find games organized by other people if you, like myself, has few friends playing sports. i really loved the idea from the start.
 this project got benched since rollout was a bit tricky for me to figure out, and i also moved interest into other stuff at the time (happens a lot). recently i dragged it out of the drawer and kept improving it.
 im really satisfied with the way things look and work so far. of course there are still many improvements to be added and rough edges to polish, but overall i am really proud of what i was able to create and also really happy
 to have developed this outlet to pour my creativity. this project has also made me confront my perfectionism (and this is an ongoing effort), because it is really hard for me to accept that it doesn't have to be perfect before sharing it
-for testers (still hasn't happened). anyway, you can check out lineup at lineupsportsclub.com or download the app (soon !!).(assets/images/lineupweb.png)
+for testers (still hasn't happened). anyway, you can check out lineup at lineupsportsclub.com or download the app (soon !!).
+
+![LINEUP website preview](assets/images/lineupweb.png)
 `,
-    },
+},
     {
       id: 'second-brain-cell',
       name: 'Coachess',
