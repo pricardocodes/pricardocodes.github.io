@@ -7,6 +7,7 @@
   Quick rules:
   - Text goes between quotes '...' or backticks `...` (use backticks for long text).
   - Every item in a list ends with a comma.
+  - The site shows everything in lower case by itself, except project and book names.
   - Pictures go in the assets/images/ folder, then you point to them like 'assets/images/my-photo.jpg'.
 
   Writing the body of a piece (the text that opens in the pop-up):
@@ -43,9 +44,37 @@ window.PRIWORLD = {
   //   Second paragraph.
   //   ` },
   shelf: [
-    { title: 'O processo', author: 'Franz Kafka', year: 2026 },
-    { title: 'A hora da estrela', author: 'Clarice Lispector', year: 2026 },
-    { title: 'Cem anos de solidão', author: 'Gabriel García Márquez', short: 'García Márquez', year: 2026 },
+    { title: 'O processo', author: 'Franz Kafka', year: 2026, review: `
+this one i got as a bday gift from a close friend. not gonna lie i took forever to finish this one since i had a shit job that was consuming me and i was not particularly interested in reading at that period (1st quarter 2026). however, once i decided to lock in and actually finish it cause it was shameful how long i was taking for such a short book, i  was once again pleasantly surprised by the kafkaesque, the peculiar way this man writes his situations.
+
+the trial is about a man who is accused of something, he doesnt know what, we dont know what. the book is about his pursuit of legal defense in a system so bureaucratic and away from humane that seems impossible to navigate. its so uncomfortable to see Josef K. try so desperately to escape this situation, shielding his public persona from the process, while yielding absolutely no results.
+
+the ending is yet again another punch in the stomach delivered by mister franz kafka, similar feeling i got at the ending of the metamorphosis.
+` },
+    { title: 'A hora da estrela', author: 'Clarice Lispector', year: 2026, review: `
+my first lispector, i actually read this book in a single sitting. the narrator (in hindsight, cause i hadnt read it then) reminds me of notes from underground by dostoyevsky because he is insufferable, less but still insufferable. the only thing you can feel for macabea is pity really. how naive she is, how her background caused her to be like this, how people can be as rude as they want to her and she wont even notice.
+
+theres also this underlying critique of socioeconomical disparity between regions since macabea is a migrant from nordeste who barely makes a living in rio.
+
+there is absolutely nothing special about macabea and this is the point, to put someone absolutely normal in the center of the story, narrated by an, once again, insufferableeeee narrator who is constantly interrupting to give his opinion on the story he is writing. i say he is insufferable but its actually quite funny when youre reading how bad he is. also, he is at a privileged position so theres also this tension on if he is able or allowed to write a character with a different reality from the one he lives.
+
+overall, its a very layered book, very fun experience and i actually think the best way to read it is read it whole in a single session. the ending is one of those that make you stare at a wall for half an hour just picturing what you just read, makes me sad even remembering it.
+` },
+    { title: 'Cem anos de solidão', author: 'Gabriel García Márquez', short: 'García Márquez', year: 2026, review: `
+this one i actually wanted to read for a while before, but it was at a time where reading wasnt a habit for me. one day i figured i can just start and i took on this challenge. its a middleweight book since it is about 600 pages, so from the beginning it was challenging. little did i know, this would become, to this day, my favorite book, period. i read it in the course of a week and there were reading sessions of 4 hours that i could not bring myself to drop this book to do anything else.
+
+it is not by chance that cien anos de soledad is highly regarded as the magnum opus of latin american literature. the world building mr. Gabriel García Marquez conducts here is unreal. the book follows the story of the Buendías, the founding family of the village of Macondo in colonial Colombia from their departure of their native village, through the creation, expansion and destruction of Macondo. as the name says, the book's events range for about 100 years, following about 4 or 5 generations of José Arcadios, Amarantas, Aurelianos and Úrsula, who lives comically long.
+
+Notice how i said the names in plural, names get repeated across generations and so does the same behaviours, the same loneliness each character possesses in its own distinct way and that marquez goes weaving across the book. i dont know if its the writing, the magical realism, the themes, the setting, a mix of all, but this book gripped me from beginning to end, i love this book wholehearted. you see characters be born, grow the same way you read macondo develop in real time.
+
+apart from that, every character is also really captivating. i did identify myself with the aurelianos a lot, with how introspective they all are, is tied to the name. also, i saw a bit of my own background on this book, it reflected some things that happened in my life.
+
+there is every kind of underlying critique in this book, household chores falling exclusively to women, embodied here by Úrsula Iguarán, who runs the house for 100 years, even when she gets blind by old age she still locates herself by the knowledge she has of the house. the way macondo transformed once an imperialist american banana company settles near, exploring workers and its economical power eventually translating in political power (as marx, the man himself, said). "Um dia destes - gritou - vou armar os meus rapazes para acabar com estes ianques de merda!" - Coronel Aureliano Buendía (p. 363).
+
+I think i did not do a good job to express all the feelings I have for this book, but its really a spiritual experience that cant be entirely captured by words. This book was my call to try and not be so self centered, last phrase of this book feels like it was written for me as a warning "porque as estirpes condenadas a cem anos de solidão não tinham uma segunda oportunidade sobre a terra." (p. 593).
+
+Overall, there is me before and after Cem Anos de Solidão. How sad must be to go through life without having visited Macondo. From the bottom of my heart I love this book
+` },
     { title: 'Things Fall Apart', author: 'Chinua Achebe', year: 2026 },
     { title: 'A cabeça do santo', author: 'Socorro Acioli', year: 2026 },
     { title: 'Memórias póstumas de Brás Cubas', author: 'Machado de Assis', short: 'Machado', year: 2026 },

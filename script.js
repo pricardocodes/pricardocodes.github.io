@@ -7,6 +7,20 @@ const escapeHtml = (value) => String(value ?? '')
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
+// The stylesheet shows everything in lower case. Project and book names keep
+// the capitals they were typed with, wherever they appear in a text.
+const names = [
+  ...site.projects.map((project) => project.name),
+  ...site.shelf.map((book) => book.title),
+  ...site.now.filter((item) => item.label === 'reading').map((item) => item.title),
+].filter((name) => /\p{L}/u.test(name || ''))
+  .sort((a, b) => b.length - a.length)
+  .map((name) => escapeHtml(name).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+const namePattern = names.length ? new RegExp(`<[^>]*>|(?<!\\p{L})(?:${names.join('|')})(?!\\p{L})`, 'giu') : null;
+const keepNames = (html) => (namePattern
+  ? html.replace(namePattern, (match) => (match.startsWith('<') ? match : `<span class="keep-case">${match}</span>`))
+  : html);
+
 // Text with line breaks ("\n") → escaped HTML with <br />.
 const lines = (value) => escapeHtml(value).replace(/\n/g, '<br />');
 
@@ -23,7 +37,7 @@ function inline(text) {
 
 // Tiny markdown: paragraphs, ## headings, > quotes, ![caption](image).
 function renderBody(source) {
-  return String(source || '').trim().split(/\n\s*\n/).map((block) => {
+  return keepNames(String(source || '').trim().split(/\n\s*\n/).map((block) => {
     const text = block.trim();
     const image = text.match(/^!\[(.*?)\]\((.+?)\)$/);
     if (image) {
@@ -33,7 +47,7 @@ function renderBody(source) {
     if (text.startsWith('## ')) return `<h3>${inline(text.slice(3))}</h3>`;
     if (text.startsWith('>')) return `<p class="pullquote">${inline(text.replace(/^>\s?/gm, ''))}</p>`;
     return `<p>${inline(text).replace(/\n/g, '<br />')}</p>`;
-  }).join('');
+  }).join(''));
 }
 
 const pad = (n) => String(n).padStart(2, '0');
@@ -42,7 +56,7 @@ const pad = (n) => String(n).padStart(2, '0');
 const nowList = document.querySelector('[data-now-list]');
 if (nowList) {
   nowList.innerHTML = site.now.map((item) => `
-    <div class="now-item"><span class="now-label">${escapeHtml(item.label)}</span><strong>${escapeHtml(item.title)}</strong>${item.detail ? `<span class="now-detail">${escapeHtml(item.detail)}</span>` : ''}</div>`).join('');
+    <div class="now-item"><span class="now-label">${escapeHtml(item.label)}</span><strong>${keepNames(escapeHtml(item.title))}</strong>${item.detail ? `<span class="now-detail">${keepNames(escapeHtml(item.detail))}</span>` : ''}</div>`).join('');
 }
 
 // ─── Projects ──────────────────────────────────────────────────
@@ -52,7 +66,7 @@ if (projectList) {
   projectList.innerHTML = site.projects.map((project, i) => {
     const status = statusNames[project.status] ? project.status : 'idea';
     const tags = (project.tags || []).length ? `<div class="project-tags">${project.tags.map((tag) => `<span>${escapeHtml(tag)}</span>`).join('')}</div>` : '';
-    const main = `<div class="project-index">${pad(i + 1)}</div><div class="project-main"><div class="project-title-line"><h3>${escapeHtml(project.name)}</h3><span class="status-tag ${status}">${statusNames[status]}</span></div><p>${escapeHtml(project.description)}</p>${tags}</div>`;
+    const main = `<div class="project-index">${pad(i + 1)}</div><div class="project-main"><div class="project-title-line"><h3>${escapeHtml(project.name)}</h3><span class="status-tag ${status}">${statusNames[status]}</span></div><p>${keepNames(escapeHtml(project.description))}</p>${tags}</div>`;
     if (!project.body) {
       return `<article class="project-row project-idea">${main}<div class="project-side idea-mark">✳</div></article>`;
     }
@@ -100,7 +114,7 @@ function openDetail(data, trigger) {
   lastTrigger = trigger || null;
   dialogKicker.textContent = data.kicker || '';
   dialogTitle.textContent = data.title || '';
-  dialogDeck.textContent = data.deck || '';
+  dialogDeck.innerHTML = keepNames(escapeHtml(data.deck));
   dialogDate.textContent = data.date || '';
   dialogContent.innerHTML = renderBody(data.body);
   if (typeof dialog.showModal === 'function') dialog.showModal();
