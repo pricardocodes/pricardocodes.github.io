@@ -1,7 +1,7 @@
-// Renders the archive, projects and "right now" list from content.js.
+// Renders the projects, "right now" list and shelf from content.js.
 // To change what the site says, edit content.js, not this file.
 
-const site = Object.assign({ now: [], archive: [], projects: [], shelf: [] }, window.PRIWORLD);
+const site = Object.assign({ now: [], projects: [], shelf: [] }, window.PRIWORLD);
 
 const escapeHtml = (value) => String(value ?? '')
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -44,52 +44,6 @@ if (nowList) {
   nowList.innerHTML = site.now.map((item) => `
     <div class="now-item"><span class="now-label">${escapeHtml(item.label)}</span><strong>${escapeHtml(item.title)}</strong>${item.detail ? `<span class="now-detail">${escapeHtml(item.detail)}</span>` : ''}</div>`).join('');
 }
-
-// ─── Archive ───────────────────────────────────────────────────
-function decorHtml(entry) {
-  const text = entry.decorText;
-  switch (entry.decor) {
-    case 'stamp': return `<span class="entry-stamp">${lines(text || 'send\nit')}</span>`;
-    case 'pencil': return '<span class="entry-pencil">✎</span>';
-    case 'scribble': return `<div class="entry-scribble">${lines(text || 'hmm')}</div>`;
-    case 'progress': return `<div class="entry-progress"><span style="width: ${Math.max(0, Math.min(100, Number(text) || 0))}%"></span></div>`;
-    case 'question': return '<span class="entry-question">?</span>';
-    default: return '';
-  }
-}
-
-const archiveGrid = document.querySelector('[data-archive-grid]');
-const featuredEntry = site.archive.find((entry) => entry.featured);
-if (archiveGrid) {
-  archiveGrid.innerHTML = site.archive.map((entry, i) => {
-    const meta = `<div class="entry-meta"><span class="entry-type">${escapeHtml(entry.label || entry.type)}</span><span>${escapeHtml(entry.date)}</span></div>`;
-    const open = `<button class="entry-link" data-open-entry="${escapeHtml(entry.id)}">${escapeHtml(entry.button || 'read the piece')} <span>↗</span></button>`;
-    const image = entry.image ? `<img src="${escapeHtml(entry.image)}" alt="${escapeHtml(entry.imageAlt || '')}" loading="lazy" />` : '';
-
-    if (entry === featuredEntry) {
-      const visual = image
-        ? `<div class="entry-visual visual-photo">${image}<span class="visual-number">${pad(i + 1)}</span></div>`
-        : `<div class="entry-visual visual-yellow"><span class="visual-number">${pad(i + 1)}</span><span class="visual-word">${lines(entry.bigWord || 'STAY\nCURIOUS')}</span><span class="visual-doodle">↗</span></div>`;
-      return `<article class="feature-entry entry-card" data-type="${escapeHtml(entry.type)}">${visual}<div class="entry-body">${meta}<h3>${escapeHtml(entry.title)}</h3><p>${escapeHtml(entry.summary)}</p>${open}</div></article>`;
-    }
-
-    const color = ['red', 'paper', 'blue', 'green', 'dark'].includes(entry.color) ? entry.color : 'paper';
-    const cover = image ? `<div class="entry-cover">${image}</div>` : '';
-    return `<article class="entry-card small-entry entry-${color}${image ? ' has-cover' : ''}" data-type="${escapeHtml(entry.type)}">${cover}<div class="entry-body">${meta}<h3>${escapeHtml(entry.title)}</h3><p>${escapeHtml(entry.summary)}</p>${open}</div>${decorHtml(entry)}</article>`;
-  }).join('');
-}
-
-// Filter buttons with automatic counts.
-const filterBar = document.querySelector('[data-filter-bar]');
-const filterTypes = [['all', 'all'], ['essay', 'essays'], ['note', 'notes'], ['fragment', 'fragments'], ['log', 'logs']];
-if (filterBar) {
-  filterBar.innerHTML = '<span class="filter-label">sort by</span>' + filterTypes.map(([type, name]) => {
-    const count = type === 'all' ? site.archive.length : site.archive.filter((entry) => entry.type === type).length;
-    return `<button class="filter-button${type === 'all' ? ' is-active' : ''}" data-filter="${type}" aria-pressed="${type === 'all'}">${name} <span>${pad(count)}</span></button>`;
-  }).join('');
-}
-const archiveCount = document.querySelector('[data-archive-count]');
-if (archiveCount) archiveCount.textContent = `${pad(site.archive.length)} entries / and counting`;
 
 // ─── Projects ──────────────────────────────────────────────────
 const statusNames = { active: 'active', paused: 'paused', shipped: 'shipped', idea: 'incoming' };
@@ -167,12 +121,6 @@ function closeDetail() {
   lastTrigger = null;
 }
 
-document.querySelectorAll('[data-open-entry]').forEach((button) => {
-  button.addEventListener('click', () => {
-    const entry = site.archive.find((item) => item.id === button.dataset.openEntry);
-    if (entry) openDetail({ kicker: entry.label, title: entry.title, deck: entry.summary, date: entry.fullDate || entry.date, body: entry.body }, button);
-  });
-});
 document.querySelectorAll('[data-open-project]').forEach((button) => {
   button.addEventListener('click', () => {
     const project = site.projects.find((item) => item.id === button.dataset.openProject);
@@ -196,25 +144,6 @@ document.querySelectorAll('[data-open-book]').forEach((button) => {
 document.querySelectorAll('[data-close-dialog]').forEach((button) => button.addEventListener('click', closeDetail));
 dialogBackdrop?.addEventListener('click', closeDetail);
 dialog?.addEventListener('cancel', (event) => { event.preventDefault(); closeDetail(); });
-
-// ─── Filters ───────────────────────────────────────────────────
-const cards = [...document.querySelectorAll('.entry-card')];
-const emptyState = document.querySelector('[data-empty-state]');
-function applyFilter(filter) {
-  let visible = 0;
-  cards.forEach((card) => {
-    const show = filter === 'all' || card.dataset.type === filter;
-    card.classList.toggle('is-hidden', !show);
-    if (show) visible += 1;
-  });
-  if (emptyState) emptyState.hidden = visible !== 0;
-  document.querySelectorAll('.filter-button').forEach((button) => {
-    const isActive = button.dataset.filter === filter;
-    button.classList.toggle('is-active', isActive);
-    button.setAttribute('aria-pressed', String(isActive));
-  });
-}
-document.querySelectorAll('[data-filter]').forEach((button) => button.addEventListener('click', () => applyFilter(button.dataset.filter)));
 
 // ─── Mobile menu ───────────────────────────────────────────────
 const header = document.querySelector('[data-header]');
