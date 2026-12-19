@@ -200,7 +200,7 @@ Some of my favourite work started as an avoidable detour. The trick is noticing 
       status: 'active',
       description: 'A social utility for finding and organizing pickup matches across sports in Brazil. Less “network”, more “text your friends and actually play”.',
       tags: ['app', 'react', 'branding', 'backend'],
-      image: 'assets/images/lineup.jpeg','assets/images/lineupweb.jpeg',
+      image: 'assets/images/lineup.jpeg',
       button: 'view case study',
       label: 'case study / project 01',
       deck: 'A social utility for finding and organizing pickup matches across sports in Brazil.',
@@ -213,7 +213,8 @@ you can create teams, tounaments, organize tactics or even maybe find games orga
 this project got benched since rollout was a bit tricky for me to figure out, and i also moved interest into other stuff at the time (happens a lot). recently i dragged it out of the drawer and kept improving it.
 im really satisfied with the way things look and work so far. of course there are still many improvements to be added and rough edges to polish, but overall i am really proud of what i was able to create and also really happy
 to have developed this outlet to pour my creativity. this project has also made me confront my perfectionism (and this is an ongoing effort), because it is really hard for me to accept that it doesn't have to be perfect before sharing it
-for testers (still hasn't happened). anyway, you can check out lineup at lineupsportsclub.com or download the app (soon !!).`,
+for testers (still hasn't happened). anyway, you can check out lineup at lineupsportsclub.com or download the app (soon !!).(assets/images/lineupweb.png)
+`,
     },
     {
       id: 'second-brain-cell',
