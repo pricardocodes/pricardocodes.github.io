@@ -247,7 +247,7 @@ one of the biggest challenges was making the coach actually understand what it w
       status: 'paused',
       description: 'A first shot at game dev.',
       tags: ['3d', 'AI', 'GODOT', 'JS'],
-      image: 'assets/images/SGP.png',
+      image: 'assets/images/SGPmenu.png',
       button: 'read the write-up',
       label: 'game / project 03',
       deck: 'An actual simcade set at a candy world.',
@@ -256,7 +256,9 @@ one of the biggest challenges was making the coach actually understand what it w
       body: `
 SugarGP is a very silly attemp at game dev. I played a lot of mario kart ds as a kid and i liked so much the design of every track, every kart. However, Id get by without the power ups and funky steering/drifting and track traps.
 What I always wanted is a silly game with actual racing, where grip, ideal racing lines matter and car handling is satisfactory for players that value a little more realism (not so much). SugarGP is an attempt at that and I enjoyed very much world-building this project.
-This project got benched for complications related to 3d assets, car handling and AI training. It was a lot of fun, though.
+This project got benched for complications related to 3d assets, car handling, performance optimization and AI training. It was a lot of fun, though.
+
+![Race start](assets/images/SGP.png)
 `,
     },
     {
