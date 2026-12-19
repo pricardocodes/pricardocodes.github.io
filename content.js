@@ -109,9 +109,9 @@ Overall, there is me before and after Cem Anos de Solidão. How sad must be to g
   since: 'active / since may 2026',
   preview: `<div class="mini-ui lineup-ui"><span class="mini-ui-title">next match</span><strong>basquete / 19:30</strong><span>6 spots left <b>→</b></span></div>`,
   body: `
-lineup was born at a moment where i had been recently layed off, had tons of time and wanted to start creating fun, creative side projects.
+lineup was born at a moment where i had been recently laid off, had tons of time and wanted to start creating fun, creative side projects.
 also, developing some tech skills along the way wouldn't hurt. lineup is a social app for pickup games where you create your match and share it with your friends.
-you can create teams, tounaments, organize tactics or even maybe find games organized by other people if you, like myself, has few friends playing sports. i really loved the idea from the start.
+you can create teams, tournaments, organize tactics or even maybe find games organized by other people if you, like myself, has few friends playing sports. i really loved the idea from the start.
 this project got benched since rollout was a bit tricky for me to figure out, and i also moved interest into other stuff at the time (happens a lot). recently i dragged it out of the drawer and kept improving it.
 im really satisfied with the way things look and work so far. of course there are still many improvements to be added and rough edges to polish, but overall i am really proud of what i was able to create and also really happy
 to have developed this outlet to pour my creativity. this project has also made me confront my perfectionism (and this is an ongoing effort), because it is really hard for me to accept that it doesn't have to be perfect before sharing it
@@ -156,7 +156,7 @@ one of the biggest challenges was making the coach actually understand what it w
       since: 'paused / last touched oct 2026',
       preview: '<div class="mini-ui terminal-ui"><span>$ close --month=11</span><span class="terminal-green">&gt; 3 patterns found</span><span>&gt; one question remains_</span></div>',
       body: `
-SugarGP is a very silly attemp at game dev. I played a lot of mario kart ds as a kid and i liked so much the design of every track, every kart. However, Id get by without the power ups and funky steering/drifting and track traps.
+SugarGP is a very silly attempt at game dev. I played a lot of mario kart ds as a kid and i liked so much the design of every track, every kart. However, Id get by without the power ups and funky steering/drifting and track traps.
 What I always wanted is a silly game with actual racing, where grip, ideal racing lines matter and car handling is satisfactory for players that value a little more realism (not so much). SugarGP is an attempt at that and I enjoyed very much world-building this project.
 This project got benched for complications related to 3d assets, car handling, performance optimization and AI training. It was a lot of fun, though.
 
