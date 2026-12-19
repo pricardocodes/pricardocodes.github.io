@@ -207,10 +207,13 @@ Some of my favourite work started as an avoidable detour. The trick is noticing 
       since: 'active / since may 2026',
       preview: '<div class="mini-ui lineup-ui"><span class="mini-ui-title">next match</span><strong>basquete / 19:30</strong><span>6 spots left <b>→</b></span></div>',
       body: `
-LINEUP started with a very ordinary frustration: everybody wants to play, nobody wants to be the person who organizes it.
-
-The product is deliberately small. Find a match nearby, see who is going, fill the last spots, show up. The interesting design problem is not adding more social features — it is lowering the friction between “we should play sometime” and an actual Tuesday night.
-`,
+lineup was born at a moment where i had been recently layed off, had tons of time and wanted to start creating fun, creative side projects.
+also, developing some tech skills along the way wouldn't hurt. lineup is a social app for pickup games where you create your match and share it with your friends.
+you can create teams, tounaments, organize tactics or even maybe find games organized by other people if you, like myself, has few friends playing sports. i really loved the idea from the start.
+this project got benched since rollout was a bit tricky for me to figure out, and i also moved interest into other stuff at the time (happens a lot). recently i dragged it out of the drawer and kept improving it.
+im really satisfied with the way things look and work so far. of course there are still many improvements to be added and rough edges to polish, but overall i am really proud of what i was able to create and also really happy
+to have developed this outlet to pour my creativity. this project has also made me confront my perfectionism (and this is an ongoing effort), because it is really hard for me to accept that it doesn't have to be perfect before sharing it
+for testers (still hasn't happened). anyway, you can check out lineup at lineupsportsclub.com or download the app (soon !!).`,
     },
     {
       id: 'second-brain-cell',
