@@ -21,7 +21,7 @@ window.PRIWORLD = {
 
   // ─── RIGHT NOW ─────────────────────────────────────────────
   now: [
-    { label: 'reading', title: 'Pedro Páramo', detail: '— Juan Rulfo' },
+    { label: 'reading', title: 'Ficciones', detail: '— Jorge Luis Borges' },
     { label: 'building', title: 'the next version of this place', detail: '— less portfolio, more observatory' },
     { label: 'thinking about', title: 'how to make room for chance', detail: '— without calling it a strategy' },
     { label: 'listening to', title: 'NITROUS', detail: '— Don Toliver' },
@@ -53,6 +53,7 @@ window.PRIWORLD = {
     { title: 'Véspera', author: 'Carla Madeira', year: 2026 },
     { title: 'A morte de Ivan Ilitch', author: 'Liev Tolstói', year: 2026 },
     { title: 'Memórias do subsolo', author: 'Fiódor Dostoiévski', year: 2026 },
+    { title: 'Pedro Páramo', author: 'Juan Rulfo', year: 2026 },
   ],
 
   // ─── THE ARCHIVE ───────────────────────────────────────────
