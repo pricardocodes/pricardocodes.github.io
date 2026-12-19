@@ -83,7 +83,7 @@ if (shelfEl) {
   }).join('');
 }
 const shelfSummary = document.querySelector('[data-shelf-summary]');
-if (shelfSummary) shelfSummary.textContent = 'Everything I finished, in the order I read it. Pick a spine to see what I thought. A ribbon means there’s a review.';
+if (shelfSummary) shelfSummary.textContent = 'everything I read, in the order I read it. pick a spine to see what I thought (im really bad at taking the time to write a review). if there’s a ribbon means there’s a review.';
 
 // ─── Pop-up ────────────────────────────────────────────────────
 const dialog = document.querySelector('[data-dialog]');
