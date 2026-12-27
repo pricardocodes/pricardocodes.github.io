@@ -224,3 +224,16 @@ button { text-transform: inherit; }
 input { text-transform: none; }
 input::placeholder { text-transform: lowercase; }
 .keep-case, .project-title-line h3, .spine-title, .entry-dialog h2 { text-transform: none; }
+
+/* ─── Chess ─────────────────────────────────────────────── */
+.chess { padding-top: 8rem; padding-bottom: 8rem; }
+.chess-games { display: grid; gap: 3rem; }
+.chess-game { max-width: 760px; margin: 0; }
+.chess-board { padding: 12px; background: var(--paper); box-shadow: 10px 10px 0 var(--red); }
+.chess-board iframe { display: block; width: 100%; height: 640px; border: 0; }
+.chess-game figcaption { margin-top: 1.2rem; color: var(--paper-dim); font: .72rem var(--mono); }
+@media (max-width: 620px) {
+  .chess { padding-top: 4.5rem; padding-bottom: 4.5rem; }
+  .chess-board { padding: 6px; box-shadow: 6px 6px 0 var(--red); }
+  .chess-board iframe { height: 520px; }
+}

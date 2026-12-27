@@ -48,6 +48,16 @@ Books with a review get a red bookmark ribbon on their spine. A new `year` start
 
 Same idea: edit the `projects` and `now` lists in `content.js`. A project can have an `image` (shown on the right instead of the little widget) and a `status` of `active`, `paused`, `shipped` or `idea`. A project without a `body` shows as a blank "incoming" slot.
 
+### Chess games
+
+Open the game on chess.com, choose **Share → Embed**, and copy the number after `emboard?id=` in the code it gives you. Add it to the `chess` list in `content.js`, with an optional `caption`:
+
+```js
+chess: [
+  { id: '16722942', caption: 'my magnum opus' },
+],
+```
+
 ### Common mistakes
 
 - Every `{ ... }` block ends with a comma.

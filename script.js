@@ -1,7 +1,7 @@
 // Renders the projects, "right now" list and shelf from content.js.
 // To change what the site says, edit content.js, not this file.
 
-const site = Object.assign({ now: [], projects: [], shelf: [] }, window.PRIWORLD);
+const site = Object.assign({ now: [], projects: [], shelf: [], chess: [] }, window.PRIWORLD);
 
 const escapeHtml = (value) => String(value ?? '')
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -98,6 +98,19 @@ if (shelfEl) {
 }
 const shelfSummary = document.querySelector('[data-shelf-summary]');
 if (shelfSummary) shelfSummary.textContent = 'everything I read, in the order I read it. pick a spine to see what I thought (im really bad at taking the time to write a review). if there’s a ribbon means there’s a review.';
+
+// ─── Chess ─────────────────────────────────────────────────────
+const chessEl = document.querySelector('[data-chess]');
+if (chessEl) {
+  chessEl.innerHTML = site.chess.filter((game) => /^\d+$/.test(String(game.id))).map((game) => `
+    <figure class="chess-game"><div class="chess-board"><iframe id="chess-${game.id}" src="https://www.chess.com/emboard?id=${game.id}" title="${escapeHtml(game.caption || 'chess game')}" loading="lazy" allowtransparency="true"></iframe></div>${game.caption ? `<figcaption>${keepNames(escapeHtml(game.caption))}</figcaption>` : ''}</figure>`).join('');
+}
+// chess.com tells the page how tall each board is.
+window.addEventListener('message', (event) => {
+  if (event.origin !== 'https://www.chess.com' || !event.data?.id || !event.data.frameHeight) return;
+  const frame = document.getElementById(`chess-${event.data.id}`);
+  if (frame) frame.style.height = `${Number(event.data.frameHeight) + 37}px`;
+});
 
 // ─── Pop-up ────────────────────────────────────────────────────
 const dialog = document.querySelector('[data-dialog]');

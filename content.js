@@ -85,6 +85,15 @@ Overall, there is me before and after Cem Anos de Solidão. How sad must be to g
     { title: 'Pedro Páramo', author: 'Juan Rulfo', year: 2026 },
   ],
 
+  // ─── CHESS ─────────────────────────────────────────────────
+  // Games shown in the chess section, one per line. To add one, open the game
+  // on chess.com, choose Share → Embed, and copy the number from emboard?id=...
+  //   id        required, the number from the embed code
+  //   caption   optional, a line under the board
+  chess: [
+    { id: '16722942' },
+  ],
+
   // ─── PROJECTS ──────────────────────────────────────────────
   // Fields:
   //   id, name, status ('active' | 'paused' | 'shipped' | 'idea')
