@@ -33,21 +33,33 @@ function viewer(el, game) {
   const head = chess.getHeaders();
   const moves = chess.history({ verbose: true });
   const fens = [moves.length ? moves[0].before : chess.fen(), ...moves.map((move) => move.after)];
-  let flipped = game.flip ?? (me && String(head.Black || '').toLowerCase() === me);
   let ply = 0;
   let timer = null;
 
   const date = String(head.Date || '').replace(/\?/g, '').replace(/\.+$/, '').split('.').reverse().join(' / ');
-  const result = head.Result && head.Result !== '*' ? head.Result : '';
-  const meta = [result, date, head.ECO ? `eco ${head.ECO}` : ''].filter(Boolean).join(' · ');
-  const player = (color) => esc(head[color] || color.toLowerCase()) + (head[`${color}Elo`] ? ` <span>${esc(head[`${color}Elo`])}</span>` : '');
+  // Me first, then the opponent; each with the king of their colour.
+  const meColor = me && String(head.Black || '').toLowerCase() === me ? 'Black' : 'White';
+  const oppColor = meColor === 'White' ? 'Black' : 'White';
+  const player = (color) => `<span class="cg-player"><span class="cg-king"><img src="./assets/pieces/${color[0].toLowerCase()}K.svg" alt="" /></span><strong>${esc(head[color] || '?')}</strong>${head[`${color}Elo`] ? `<span class="cg-elo">${esc(head[`${color}Elo`])}</span>` : ''}<span class="cg-side">${color.toLowerCase()}</span></span>`;
+  // How it ended, from my side: "won by checkmate", "lost", "draw"...
+  const mine = meColor === 'White' ? '1-0' : '0-1';
+  let outcome = head.Result === '1/2-1/2' ? 'draw' : head.Result === mine ? 'won' : /^(1-0|0-1)$/.test(head.Result || '') ? 'lost' : '';
+  if (outcome && outcome !== 'draw') {
+    const how = moves.length && moves[moves.length - 1].san.endsWith('#') ? 'checkmate'
+      : (String(head.Termination || '').match(/won (by .+)$/i) || [])[1]?.replace(/^by /i, '');
+    if (how) outcome += ` by ${how}`;
+  }
+  const [base, increment] = String(head.TimeControl || '').split('+').map(Number);
+  const clock = base > 0 ? `${base >= 60 ? `${Math.round(base / 60)} min` : `${base} s`}${increment ? ` + ${increment}` : ''}` : '';
+  const meta = [date, clock, outcome].filter(Boolean).join(' · ');
+  el.insertAdjacentHTML('beforebegin', `<header class="cg-head"><div class="cg-players">${player(meColor)}<em>vs.</em>${player(oppColor)}</div>${meta ? `<p class="cg-meta">${esc(meta)}</p>` : ''}</header>`);
 
+  let flipped = game.flip ?? meColor === 'Black';
   let rows = '';
   for (let i = 0; i < moves.length; i += 2) {
     rows += `<li><span class="move-no">${i / 2 + 1}.</span><button type="button" data-ply="${i + 1}">${esc(moves[i].san)}</button>${moves[i + 1] ? `<button type="button" data-ply="${i + 2}">${esc(moves[i + 1].san)}</button>` : ''}</li>`;
   }
   el.innerHTML = `
-    <div class="cv-head"><div class="cv-players"><strong>${player('White')}</strong><em>vs</em><strong>${player('Black')}</strong></div>${meta ? `<div class="cv-meta">${esc(meta)}</div>` : ''}</div>
     <div class="cv-body">
       <div class="cv-board-wrap"><div class="cv-board" role="img"></div></div>
       <div class="cv-side">

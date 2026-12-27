@@ -106,12 +106,12 @@ if (chessEl) {
   // a game with only a chess.com id gets chess.com's embed.
   chessEl.innerHTML = site.chess.map((game, index) => ({ game, index }))
     .filter(({ game }) => game.pgn || /^\d+$/.test(String(game.id)))
-    .map(({ game, index }, n) => {
+    .map(({ game, index }) => {
       const board = game.pgn
         ? `<div class="chess-viewer" data-chess-viewer="${index}"></div>`
         : `<div class="chess-board"><iframe id="chess-${game.id}" src="https://www.chess.com/emboard?id=${game.id}" title="${escapeHtml(game.caption || 'chess game')}" loading="lazy" allowtransparency="true"></iframe></div>`;
       return `
-    <figure class="chess-game"><span class="chess-number">immortal no. ${pad(n + 1)}</span>${board}${game.caption ? `<figcaption>${keepNames(escapeHtml(game.caption))}</figcaption>` : ''}</figure>`;
+    <figure class="chess-game">${board}${game.caption ? `<figcaption>${keepNames(escapeHtml(game.caption))}</figcaption>` : ''}</figure>`;
     }).join('');
 }
 // chess.com tells the page how tall each board is.

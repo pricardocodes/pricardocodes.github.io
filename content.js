@@ -120,7 +120,6 @@ Ng3 b5 16. Ba2 Rb8 17. Nd5 Nxd5 18. Bxd5 Qd6 19. h4 c6 20. Ba2 h5 21. Qf3 Kh7
 Rxg7+ Qxg7 29. Bxg7 Kxg7 30. Qxe5+ Kg8 31. Bd5 Rbb8 32. h5 Kh7 33. Qf5+ Kh6 34.
 Bxf7 Rb7 35. Qg6# 1-0
 ` },
-    { id: '16723024' },
     { pgn: `
 [Event "Live Chess"]
 [Site "Chess.com"]
