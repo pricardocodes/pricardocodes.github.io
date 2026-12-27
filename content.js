@@ -92,6 +92,7 @@ Overall, there is me before and after Cem Anos de Solidão. How sad must be to g
   //   caption   optional, a line under the board
   chess: [
     { id: '16722942' },
+    { id: '16723024' },
   ],
 
   // ─── PROJECTS ──────────────────────────────────────────────
