@@ -228,6 +228,7 @@ input::placeholder { text-transform: lowercase; }
 /* ─── Chess ─────────────────────────────────────────────── */
 .chess { padding-top: 8rem; padding-bottom: 8rem; }
 .chess-games { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 540px), 1fr)); gap: 3.5rem 2.5rem; align-items: start; }
+.chess-games:has(.chess-viewer) { grid-template-columns: minmax(0, 800px); }
 .chess-game { min-width: 0; margin: 0; }
 .chess-number { display: block; margin-bottom: .9rem; color: var(--yellow); font: .72rem var(--mono); letter-spacing: .08em; }
 .chess-board { padding: 12px; background: var(--paper); box-shadow: 10px 10px 0 var(--red); }
@@ -238,3 +239,51 @@ input::placeholder { text-transform: lowercase; }
   .chess-board { padding: 6px; box-shadow: 6px 6px 0 var(--red); }
   .chess-board iframe { height: 520px; }
 }
+
+/* ─── Chess board (chess-board.js) ─────────────────────────── */
+.chess-viewer { container-type: inline-size; color: var(--ink); background: var(--paper); box-shadow: 10px 10px 0 var(--red); outline: none; }
+.chess-viewer:focus-visible { box-shadow: 10px 10px 0 var(--red), 0 0 0 3px var(--yellow); }
+.cv-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .4rem 1.5rem; padding: 1.1rem 1.3rem .9rem; border-bottom: 2px solid var(--ink); }
+.cv-players { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem; font-size: 1.35rem; letter-spacing: -.04em; }
+.cv-players strong { font-weight: 600; }
+.cv-players strong span { color: #756c60; font: .7rem var(--mono); letter-spacing: 0; }
+.cv-players em { color: var(--red); font: italic .8rem var(--mono); }
+.cv-meta { color: #756c60; font: .7rem var(--mono); }
+.cv-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 270px); }
+.cv-board-wrap { padding: 1.1rem; border-right: 2px solid var(--ink); }
+.cv-board { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); grid-template-rows: repeat(8, minmax(0, 1fr)); aspect-ratio: 1; border: 2px solid var(--ink); user-select: none; }
+.cv-sq { position: relative; display: grid; place-items: center; min-width: 0; min-height: 0; overflow: hidden; }
+.cv-sq.light { background: #f6eee0; }
+.cv-sq.dark { background: #8fa6d9; }
+.cv-sq.last.light { background: #f7dd7e; }
+.cv-sq.last.dark { background: #e3c04f; }
+.cv-sq img { width: 88%; height: auto; aspect-ratio: 1; pointer-events: none; }
+.cv-rank, .cv-file { position: absolute; font: 600 .58rem var(--mono); line-height: 1; }
+.cv-rank { top: 3px; left: 3px; }
+.cv-file { right: 3px; bottom: 3px; }
+.cv-sq.light .cv-rank, .cv-sq.light .cv-file { color: #8fa6d9; }
+.cv-sq.dark .cv-rank, .cv-sq.dark .cv-file { color: #f6eee0; }
+.cv-side { display: flex; flex-direction: column; min-height: 0; }
+.cv-moves { flex: 1 1 0; min-height: 0; max-height: 100%; margin: 0; padding: .6rem 0; overflow-y: auto; list-style: none; font: 500 .9rem var(--sans); font-variant-numeric: tabular-nums; scrollbar-width: thin; }
+.cv-moves li { display: grid; grid-template-columns: 2.6rem 1fr 1fr; align-items: center; padding: 0 .9rem; }
+.cv-moves li:nth-child(odd) { background: rgba(23,23,23,.04); }
+.move-no { color: #9a8f80; font: .7rem var(--mono); }
+.cv-moves button { justify-self: start; padding: .3rem .4rem; border: 0; color: var(--ink); background: none; font: inherit; text-transform: none; cursor: pointer; }
+.cv-moves button:hover { background: rgba(23,23,23,.08); }
+.cv-moves button.is-current { color: var(--ink); background: var(--yellow); font-weight: 500; }
+.cv-empty { color: #9a8f80; }
+.cv-controls { display: grid; grid-template-columns: repeat(6, 1fr); border-top: 2px solid var(--ink); }
+.cv-controls button { min-height: 46px; padding: 0; border: 0; border-left: 1px solid rgba(23,23,23,.18); color: var(--ink); background: none; font: 500 .72rem var(--mono); cursor: pointer; }
+.cv-controls button:first-child { border-left: 0; }
+.cv-controls button:hover { background: var(--ink); color: var(--paper); }
+.cv-controls .cv-play { background: var(--red); color: var(--paper); }
+.chess-error { padding: 1.3rem; font: .75rem var(--mono); }
+@container (max-width: 620px) {
+  .cv-body { grid-template-columns: 1fr; }
+  .cv-board-wrap { padding: .6rem; border-right: 0; border-bottom: 2px solid var(--ink); }
+  .cv-moves { flex: none; max-height: 9.5rem; }
+  .cv-controls { order: -1; border-top: 0; border-bottom: 2px solid var(--ink); }
+  .cv-players { font-size: 1.1rem; }
+  .cv-head { padding: .9rem 1rem .7rem; }
+}
+@media (max-width: 620px) { .chess-viewer { box-shadow: 6px 6px 0 var(--red); } }

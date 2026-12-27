@@ -86,13 +86,107 @@ Overall, there is me before and after Cem Anos de Solidão. How sad must be to g
   ],
 
   // ─── CHESS ─────────────────────────────────────────────────
-  // Games shown in the chess section, one per line. To add one, open the game
-  // on chess.com, choose Share → Embed, and copy the number from emboard?id=...
-  //   id        required, the number from the embed code
+  // Games shown in the chess section, in order. Best: paste the game's PGN
+  // (on chess.com: open the game → Share → PGN → copy) and it gets the site's
+  // own board. Fields:
+  //   pgn       the game's PGN, between backticks `...`
   //   caption   optional, a line under the board
+  //   flip      optional, true to show black at the bottom (otherwise the board
+  //             turns by itself when chessUsername played black)
+  //   id        instead of a pgn: the number from chess.com's embed code
+  //             (emboard?id=...), shown with chess.com's own board
+  chessUsername: 'pricardo44',
   chess: [
-    { id: '16722942' },
+    { pgn: `
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.06.04"]
+[Round "?"]
+[White "pricardo44"]
+[Black "reynoldliang"]
+[Result "1-0"]
+[WhiteElo "1396"]
+[BlackElo "1374"]
+[ECO "C28"]
+[Termination "pricardo44 won by checkmate"]
+[TimeControl "600"]
+[EndTime "3:47:19 GMT+0000"]
+[Link "https://www.chess.com/analysis/collection/fino-da-bola-2GCojrD5Q/3Wvt3fdsJn/games?move=68"]
+
+1. e4 e5 2. Nc3 Nc6 3. Bc4 Nf6 4. d3 Bb4 5. Ne2 O-O 6. O-O Be7 7. f4 d6 8. fxe5
+dxe5 9. Qe1 Bg4 10. Qg3 g6 11. Rxf6 Bxf6 12. Qxg4 Bg7 13. a3 a6 14. Be3 Ne7 15.
+Ng3 b5 16. Ba2 Rb8 17. Nd5 Nxd5 18. Bxd5 Qd6 19. h4 c6 20. Ba2 h5 21. Qf3 Kh7
+22. Rf1 Qe7 23. Nxh5 gxh5 24. Qxh5+ Kg8 25. Rf3 Rb7 26. Rg3 Qf6 27. Bh6 c5 28.
+Rxg7+ Qxg7 29. Bxg7 Kxg7 30. Qxe5+ Kg8 31. Bd5 Rbb8 32. h5 Kh7 33. Qf5+ Kh6 34.
+Bxf7 Rb7 35. Qg6# 1-0
+` },
     { id: '16723024' },
+    { pgn: `
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.12.09"]
+[Round "?"]
+[White "pricardo44"]
+[Black "A7med4chess"]
+[Result "1-0"]
+[TimeControl "600"]
+[WhiteElo "1431"]
+[BlackElo "1450"]
+[Termination "pricardo44 venceu por xeque-mate"]
+[ECO "C28"]
+[EndTime "0:07:09 GMT+0000"]
+[Link "https://www.chess.com/game/live/189095077260?username=pricardo44"]
+
+1. e4 {[%clk 0:09:58.9][%timestamp 11]} 1... e5 {[%clk 0:09:55.6][%timestamp
+44]} 2. Nc3 {[%clk 0:09:57.9][%timestamp 10]} 2... Nf6 {[%clk
+0:09:52.7][%timestamp 29]} 3. f4 {[%clk 0:09:56][%timestamp 19]} 3... d6 {[%clk
+0:09:48.2][%timestamp 45]} 4. fxe5 {[%clk 0:09:39.8][%timestamp 162]} 4... dxe5
+{[%clk 0:09:46.9][%timestamp 13]} 5. Nf3 {[%clk 0:09:39.1][%timestamp 7]} 5...
+Nc6 {[%clk 0:09:45.5][%timestamp 14]} 6. Bb5 {[%clk 0:09:37.3][%timestamp 18]}
+6... Bd6 {[%clk 0:09:41.9][%timestamp 36]} 7. d4 {[%clk 0:09:29][%timestamp 83]}
+7... exd4 {[%clk 0:09:39.8][%timestamp 21]} 8. Qxd4 {[%clk 0:09:26.5][%timestamp
+25]} 8... Bd7 {[%clk 0:09:39.1][%timestamp 7]} 9. Bxc6 {[%clk
+0:09:25][%timestamp 15]} 9... Bxc6 {[%clk 0:09:36.6][%timestamp 25]} 10. Bg5
+{[%clk 0:09:23.6][%timestamp 14]} 10... O-O {[%clk 0:09:18.7][%timestamp 179]}
+11. O-O-O {[%clk 0:09:21.6][%timestamp 20]} 11... h6 {[%clk
+0:09:17.7][%timestamp 10]} 12. e5 {[%clk 0:09:19][%timestamp 26]} 12... Bxe5
+{[%clk 0:08:50.5][%timestamp 272]} 13. Qxe5 {[%clk 0:09:13.3][%timestamp 57]}
+13... Qe7 {[%clk 0:08:35.9][%timestamp 146]} 14. Bxf6 {[%clk
+0:09:11.8][%timestamp 15]} 14... Qxf6 {[%clk 0:08:35][%timestamp 9]} 15. Qxf6
+{[%clk 0:09:07.6][%timestamp 42]} 15... gxf6 {[%clk 0:08:34.1][%timestamp 9]}
+16. Rhg1 {[%clk 0:09:03.1][%timestamp 45]} 16... Kh7 {[%clk
+0:08:32.1][%timestamp 20]} 17. Nh4 {[%clk 0:08:55.2][%timestamp 79]} 17... Rg8
+{[%clk 0:08:29.3][%timestamp 28]} 18. g4 {[%clk 0:08:48.9][%timestamp 63]} 18...
+b5 {[%clk 0:08:04.9][%timestamp 244]} 19. Nf5 {[%clk 0:08:44.6][%timestamp 43]}
+19... Bf3 {[%clk 0:07:51.6][%timestamp 133]} 20. Rd4 {[%clk
+0:08:41.4][%timestamp 32]} 20... c5 {[%clk 0:07:32.1][%timestamp 195]} 21. Rf4
+{[%clk 0:08:32.6][%timestamp 88]} 21... Bb7 {[%clk 0:07:21.8][%timestamp 103]}
+22. Nxb5 {[%clk 0:08:20.6][%timestamp 120]} 22... Rab8 {[%clk
+0:07:09.4][%timestamp 124]} 23. h3 {[%clk 0:08:05.9][%timestamp 147]} 23... a6
+{[%clk 0:07:08.6][%timestamp 8]} 24. Nc3 {[%clk 0:08:02][%timestamp 39]} 24...
+c4 {[%clk 0:06:48.9][%timestamp 197]} 25. Re1 {[%clk 0:07:32.6][%timestamp 294]}
+25... Bg2 {[%clk 0:06:42.2][%timestamp 67]} 26. Re7 {[%clk 0:07:11.7][%timestamp
+209]} 26... Rgf8 {[%clk 0:06:14.9][%timestamp 273]} 27. Rxc4 {[%clk
+0:06:55.8][%timestamp 159]} 27... Bxh3 {[%clk 0:06:12.8][%timestamp 21]} 28.
+Rcc7 {[%clk 0:06:51][%timestamp 48]} 28... Kg6 {[%clk 0:06:10.3][%timestamp 25]}
+29. Re4 {[%clk 0:06:32.8][%timestamp 182]} 29... Bg2 {[%clk 0:06:03][%timestamp
+73]} 30. Rf4 {[%clk 0:06:27.6][%timestamp 52]} 30... Kg5 {[%clk
+0:05:57.7][%timestamp 53]} 31. Rcc4 {[%clk 0:06:15.1][%timestamp 125]} 31...
+Rbe8 {[%clk 0:05:30.9][%timestamp 268]} 32. Kd2 {[%clk 0:05:42.5][%timestamp
+326]} 32... Rd8+ {[%clk 0:05:08.6][%timestamp 223]} 33. Rcd4 {[%clk
+0:05:35.4][%timestamp 71]} 33... Rb8 {[%clk 0:04:55.5][%timestamp 131]} 34. b3
+{[%clk 0:05:31.6][%timestamp 38]} 34... Rh8 {[%clk 0:04:33.9][%timestamp 216]}
+35. Ne3 {[%clk 0:05:27.3][%timestamp 43]} 35... Ba8 {[%clk 0:04:21.9][%timestamp
+120]} 36. Rf5+ {[%clk 0:05:24][%timestamp 33]} 36... Kg6 {[%clk
+0:04:15.8][%timestamp 61]} 37. Rd6 {[%clk 0:05:21.3][%timestamp 27]} 37... h5
+{[%clk 0:03:52.4][%timestamp 234]} 38. Rdxf6+ {[%clk 0:05:18.4][%timestamp 29]}
+38... Kg7 {[%clk 0:03:51][%timestamp 14]} 39. Rxf7+ {[%clk 0:05:17.2][%timestamp
+12]} 39... Kg6 {[%clk 0:03:49.6][%timestamp 14]} 40. Ne2 {[%clk
+0:04:47.6][%timestamp 296]} 40... hxg4 {[%clk 0:03:47][%timestamp 26]} 41. Nxg4
+{[%clk 0:04:45.3][%timestamp 23]} 41... Rbd8+ {[%clk 0:03:38.8][%timestamp 82]}
+42. Kc1 {[%clk 0:04:43.8][%timestamp 15]} 42... Be4 {[%clk 0:03:32.1][%timestamp
+67]} 43. Nf4# {[%clk 0:04:26.5][%timestamp 173]} 1-0
+` },
   ],
 
   // ─── PROJECTS ──────────────────────────────────────────────

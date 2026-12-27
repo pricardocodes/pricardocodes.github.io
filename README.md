@@ -50,13 +50,23 @@ Same idea: edit the `projects` and `now` lists in `content.js`. A project can ha
 
 ### Chess games
 
-Open the game on chess.com, choose **Share → Embed**, and copy the number after `emboard?id=` in the code it gives you. Add it to the `chess` list in `content.js`, with an optional `caption`:
+Each game gets a board in the site's own style, built from its PGN. On chess.com, open the game, choose **Share → PGN** and copy it. Paste it into the `chess` list in `content.js`, between backticks, with an optional `caption`:
 
 ```js
 chess: [
-  { id: '16722942', caption: 'my magnum opus' },
+  { caption: 'my magnum opus', pgn: `[Event "Live Chess"]
+[White "pricardo44"]
+[Black "someone"]
+...
+1. e4 e5 2. Nc3 Nc6 ... 1-0` },
 ],
 ```
+
+The board turns by itself so your pieces are at the bottom when you played black (it looks for `chessUsername`); add `flip: true` to force it. A game can also be just `{ id: '16722942' }`, the number from chess.com's embed code, which shows chess.com's own board instead.
+
+The board uses [chess.js](https://github.com/jhlywa/chess.js) (BSD-2-Clause, in `assets/vendor/`) and the cburnett pieces by Colin M.L. Burnett (CC BY-SA 3.0, in `assets/pieces/`).
+
+**After editing `content.js`, `script.js` or `styles.css`**, raise the number after `?v=` where `index.html` loads that file (for example `content.js?v=5` → `content.js?v=6`). Otherwise visitors' browsers can keep showing the old version for up to 10 minutes.
 
 ### Common mistakes
 
