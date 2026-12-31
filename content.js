@@ -75,9 +75,35 @@ I think i did not do a good job to express all the feelings I have for this book
 
 Overall, there is me before and after Cem Anos de Solidão. How sad must be to go through life without having visited Macondo. From the bottom of my heart I love this book
 ` },
-    { title: 'Things Fall Apart', author: 'Chinua Achebe', year: 2026 },
-    { title: 'A cabeça do santo', author: 'Socorro Acioli', year: 2026 },
-    { title: 'Memórias póstumas de Brás Cubas', author: 'Machado de Assis', short: 'Machado', year: 2026 },
+    { title: 'Things Fall Apart', author: 'Chinua Achebe', year: 2026, review: `
+this book was one i read while i was at a more decolonial vibe. we read too much europe, too much north america, how about reading something from somewhere else? this book is set in pre colonial nigeria and follows the life of okonkwo, a role model male in a tribal clan social structure. the book basically follows him through his life in this pre colonial society and then how it all changes once the fucking British arrive.
+
+this book does not in any way glorify this primordial social structure and it makes sure to sneakily point how women dont even have a name, they are the boy's mother, the only woman to have a name is okonkwo's spouse who didnt birth a male. surely once she did she would be stripped of that too.
+
+this book is outstanding in showing the disregard of the colonizers for the society already present at their "new" territories and the consequences of it for locals. also, how religion plays a part in legitimizing the social order of given society.
+
+the ending is heartbreaking to say the least and i hold this book at a very dear place in memory, it is very well written and for me at least i felt very gripped by it.
+` },
+    { title: 'A cabeça do santo', author: 'Socorro Acioli', year: 2026, review: `
+this book was actually the first one i read together with people from the book club i started to participate together with some friends. i would never have picked this one by myself, but it feels quite nice to get "off road" like this, read something that i have not chosen myself.
+
+anyway, the author, socorro, is a big fan of garcía marquez, as i am. she did some writing bootcamp with the man himself and it shows in this book because of the magical realism. it is impossible not to quote cien anos de soledad here because it did remind me a lot of it, not in a derivative way, but in the magical elements and how they are displayed. and i think socorro did a very nice job to take this and transform it into a brazilian story, it is very well acclimated to our sertão and the story, the characters are nicely developed to a point.
+
+my big big problem with this book is its ending. i feel like it was rushed, not the story, but it felt like when youre sick of doing something and then you half ass it till its over. this ending tries to explain stuff that no one asked, basically. this was an overall consensus of the book club and the reason why this book left a bittersweet aftertaste. it was enjoyable though.
+` },
+    { title: 'Memórias póstumas de Brás Cubas', author: 'Machado de Assis', short: 'Machado', year: 2026, review: `
+my first machado!! reading this book was for me the undeniable evidence that i am unfortunately an adult now, with taste for something that, when younger, i found pretty boring, like machado de assis' books.
+
+anyway, this book is amazing, period. it really is as simple as that. this is the book that inaugurated realism in brazilian literature and its about a guy thats dead writing from the casket. imagine, you drop your book and boom new literary school just released.
+
+ok about the plot, brás cubas is dead, he figures that since hes dead, he doesnt have to care anymore about hiding anything and hes also a bit bored i guess from the afterlife. so the book is he telling his life without any care in the world for sugarcoating things.
+
+brás cubas is also one of those narrators who you just hate to love, hes bad man hes like a shit person but you fall in love with the way machado writes him "Mas, ou muito me engano, ou acabo de escrever um capítulo inútil." - cap CXXXVI like wtfff and it gets even funnier once you remember from literature class that these were published in folhetins like streaming series today so imagine you wait a week and you get "wait last weeks chapter was useless", machado you sick fuck.
+
+and the story of his life is that hes basically a rich cunt from aristocratic family and his whole life is futile and hes a dick hes awful.
+
+this is a 10/10, no brainer about it and you even get to finish with this that is probably the biggest banger ever written in portuguese - "Não tive filhos, não transmiti a nenhuma criatura o legado da nossa miséria."
+` },
     { title: 'Blood Meridian', author: 'Cormac McCarthy', year: 2026 },
     { title: 'Véspera', author: 'Carla Madeira', year: 2026 },
     { title: 'A morte de Ivan Ilitch', author: 'Liev Tolstói', year: 2026 },
